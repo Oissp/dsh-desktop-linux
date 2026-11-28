@@ -2017,6 +2017,9 @@
     "feature/2026-09-28-desktop-login-shell-environment.i18n.yaml": "sha256:6129edeb0a7ecf087911193ca5a15223a730ad01e30d2ead7739d01f589fafa7",
     "feature/2026-09-28-desktop-login-shell-environment.md": "sha256:cd133b1ef1a178828d30b9db176a91597eedf9e67802551356f34d3e0f80206d",
     "feature/2026-09-28-desktop-login-shell-environment.zh.md": "sha256:1422667a44aacc51736f31b328a8e171a39cb6b5168d6993e980e4324b23b98f",
+    "feature/2026-09-30-desktop-cli-linux-sync-plan.i18n.yaml": "sha256:9516a407e64b7302493eecfa657a24dc5ff7d56392c208b7c714a5462ed71d18",
+    "feature/2026-09-30-desktop-cli-linux-sync-plan.md": "sha256:0f5db21355381a441503e4aaae6ba127bc433919fc663ac03c6b01c0d96628ac",
+    "feature/2026-09-30-desktop-cli-linux-sync-plan.zh.md": "sha256:905562088320a7ce3b39ec0db9110cbd121074d119c481bdb0fa88499af99e64",
     "feature/2026-10-14-built-in-plugin-feature-previews.i18n.yaml": "sha256:4769fd7fa4881a38fa8e2682b2ea62ed5a5ec6588e87f225c2b106e1bd308200",
     "feature/2026-10-14-built-in-plugin-feature-previews.md": "sha256:093e00da4cebf732861c1e5c47465fb00359eb89a86dc212f3f90b43f9b80cec",
     "feature/2026-10-14-built-in-plugin-feature-previews.zh.md": "sha256:56adb70945f68b073357c437bbec9e69f110587cf302291f2f135d9fcb5537e7",
@@ -2383,6 +2386,9 @@
     "process/2026-09-23-section-keyed-translation-pairing-records.i18n.yaml": "sha256:ec07cef0e6b9628c81ae62ff772821b7dc659c07bd01a451a561b37a96f423e4",
     "process/2026-09-23-section-keyed-translation-pairing-records.md": "sha256:990d5c3c0d3fbcf43327997ece13879119a1e36a9841f7797a8a2a675c932f57",
     "process/2026-09-23-section-keyed-translation-pairing-records.zh.md": "sha256:befcb9915ff0020d1153d596ed85b0a09a7cac6541ec7af0ac93ab96dc62263f",
+    "process/2026-10-20-weighted-approval-status-gate-with-check-run-label.i18n.yaml": "sha256:138c15baa1593ffdce5222f93ceab46ad97fa9bcc2c96586b1832cd4d83cf975",
+    "process/2026-10-20-weighted-approval-status-gate-with-check-run-label.md": "sha256:88d3493b2236f92c5195f8e81fca2d58e2c102bcdd0a2fd8111de23197bce226",
+    "process/2026-10-20-weighted-approval-status-gate-with-check-run-label.zh.md": "sha256:8ea2cae25eee736d59f21ee5160184893f91b32d690d773c4d55e0df24cbe828",
     "simplification/2026-06-19-drop-mutable-session-summary.i18n.yaml": "sha256:43fe5daadc1491f94a3e34595182cad1591f76b64e1f13b48811b80fd7e53b94",
     "simplification/2026-06-19-drop-mutable-session-summary.md": "sha256:01647a5a14aa4e195328d4d39c6d80eb0723739e5a543115314716b280a93560",
     "simplification/2026-06-19-drop-mutable-session-summary.zh.md": "sha256:22389e0c29158b1f7a5a43ed6073f8795bb87cf51c04cf83be055359cd65c9f5",
@@ -2778,9 +2784,6 @@
     "testing/2026-09-27-web-lane-assertions-name-their-input-state.zh.md": "sha256:44e6485e939cc854b3468a3ce1ba999dc4b15951606acbacea91593405e3e6c0",
     "testing/2026-09-28-detail-close-waits-on-observed-state.i18n.yaml": "sha256:c9b4a6e5c47812f12ed210624beabffe0bfd54fd0b217bb071dccf8942f49be5",
     "testing/2026-09-28-detail-close-waits-on-observed-state.md": "sha256:e2168131bd9c671600b8dcb31c0a96d934f6e5bdb0bd41af542fdcdfce3c182d",
-    "testing/2026-09-28-detail-close-waits-on-observed-state.zh.md": "sha256:8439b884f36c0b594abf2a861cfdcb140acf106f6d4fa462be3243da5fef1fe6",
-    "feature/2026-09-30-desktop-cli-linux-sync-plan.md": "sha256:0f5db21355381a441503e4aaae6ba127bc433919fc663ac03c6b01c0d96628ac",
-    "feature/2026-09-30-desktop-cli-linux-sync-plan.zh.md": "sha256:905562088320a7ce3b39ec0db9110cbd121074d119c481bdb0fa88499af99e64",
-    "feature/2026-09-30-desktop-cli-linux-sync-plan.i18n.yaml": "sha256:9516a407e64b7302493eecfa657a24dc5ff7d56392c208b7c714a5462ed71d18"
+    "testing/2026-09-28-detail-close-waits-on-observed-state.zh.md": "sha256:8439b884f36c0b594abf2a861cfdcb140acf106f6d4fa462be3243da5fef1fe6"
   }
 }

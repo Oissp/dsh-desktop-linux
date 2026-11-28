@@ -26,13 +26,13 @@ async function fixture() {
 it('returns the kit body, its runtime dependency, and the selected engine', async () => {
   const { staging, packageAt } = await fixture()
   const kit = await packageAt('@deepseek-ai/libreoffice-kit', {
-    optionalDependencies: { '@deepseek-ai/libreoffice-kit-wasm': '0.1.0' },
+    optionalDependencies: { '@deepseek-ai/libreoffice-kit-linux-x64-glibc': '0.1.0' },
     dependencies: { decoder: '1' },
   })
-  const engine = await packageAt('@deepseek-ai/libreoffice-kit-wasm')
+  const engine = await packageAt('@deepseek-ai/libreoffice-kit-linux-x64-glibc')
   const decoder = await packageAt('decoder')
 
-  // linux/x64 selects the WASM engine; the closure is sorted by absolute path, so the
+  // linux/x64 selects the glibc engine; the closure is sorted by absolute path, so the
   // kit body (a path prefix of the engine) precedes the engine, which precedes `decoder`.
   const directories = await officePackageDirectories(staging, { platform: 'linux', arch: 'x64' })
 
@@ -44,11 +44,11 @@ it('omits optional dependencies that do not support the target platform', async 
   const { staging, packageAt } = await fixture()
   await packageAt('@deepseek-ai/libreoffice-kit', {
     optionalDependencies: {
-      '@deepseek-ai/libreoffice-kit-wasm': '0.1.0',
+      '@deepseek-ai/libreoffice-kit-linux-x64-glibc': '0.1.0',
       'dsh-foreign-office-fixture': '1',
     },
   })
-  await packageAt('@deepseek-ai/libreoffice-kit-wasm')
+  await packageAt('@deepseek-ai/libreoffice-kit-linux-x64-glibc')
   await packageAt('dsh-foreign-office-fixture', { os: ['darwin'], cpu: ['arm64'] })
 
   const directories = await officePackageDirectories(staging, { platform: 'linux', arch: 'x64' })
@@ -59,7 +59,10 @@ it('omits optional dependencies that do not support the target platform', async 
 
 it('rejects a missing required dependency before resolving the engine', async () => {
   const { staging, packageAt } = await fixture()
-  await packageAt('@deepseek-ai/libreoffice-kit', { dependencies: { 'dsh-missing-office-fixture': '1' } })
+  await packageAt('@deepseek-ai/libreoffice-kit', {
+    optionalDependencies: { '@deepseek-ai/libreoffice-kit-linux-x64-glibc': '0.1.0' },
+    dependencies: { 'dsh-missing-office-fixture': '1' },
+  })
 
   await expect(officePackageDirectories(staging, { platform: 'linux', arch: 'x64' }))
     .rejects.toThrow('dsh-missing-office-fixture required by @deepseek-ai/libreoffice-kit is missing')
@@ -68,21 +71,21 @@ it('rejects a missing required dependency before resolving the engine', async ()
 it('rejects a selected engine that is absent from the staging tree', async () => {
   const { staging, packageAt } = await fixture()
   await packageAt('@deepseek-ai/libreoffice-kit', {
-    optionalDependencies: { '@deepseek-ai/libreoffice-kit-wasm': '0.1.0' },
+    optionalDependencies: { '@deepseek-ai/libreoffice-kit-linux-x64-glibc': '0.1.0' },
   })
 
   await expect(officePackageDirectories(staging, { platform: 'linux', arch: 'x64' }))
-    .rejects.toThrow('Office engine @deepseek-ai/libreoffice-kit-wasm required for linux/x64 is missing')
+    .rejects.toThrow('Office engine @deepseek-ai/libreoffice-kit-linux-x64-glibc required for linux/x64 is missing')
 })
 
 it('unpacks the kit body and its closure with forward-slash asar patterns', async () => {
   const { staging, packageAt } = await fixture()
   await packageAt('@deepseek-ai/libreoffice-kit', {
-    optionalDependencies: { '@deepseek-ai/libreoffice-kit-wasm': '0.1.0' },
+    optionalDependencies: { '@deepseek-ai/libreoffice-kit-linux-x64-glibc': '0.1.0' },
     dependencies: { decoder: '1' },
   })
   await packageAt('decoder')
-  await packageAt('@deepseek-ai/libreoffice-kit-wasm')
+  await packageAt('@deepseek-ai/libreoffice-kit-linux-x64-glibc')
 
   const patterns = await officeAsarUnpackPatterns(staging, { platform: 'linux', arch: 'x64' })
 
@@ -91,7 +94,7 @@ it('unpacks the kit body and its closure with forward-slash asar patterns', asyn
   // skill-office stats at load does not exist and Host startup fails (0.1.7-rc.1 regression).
   expect(patterns).toEqual(expect.arrayContaining([
     '**/node_modules/@deepseek-ai/libreoffice-kit/**/*',
-    '**/node_modules/@deepseek-ai/libreoffice-kit-wasm/**/*',
+    '**/node_modules/@deepseek-ai/libreoffice-kit-linux-x64-glibc/**/*',
     '**/node_modules/decoder/**/*',
   ]))
   expect(patterns.every(pattern => !pattern.includes('\\'))).toBe(true)

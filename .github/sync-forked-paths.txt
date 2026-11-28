@@ -30,7 +30,9 @@ apps/desktop/src/locale.ts # 恢复 cliCommand*；新增 showWindow/quitMenu
 
 # ── 更新协调器 ──
 # fork 不设置 updater.channel，让版本号 prerelease 标签自决频道，回落到 latest-linux.yml。
-apps/desktop/src/update-coordinator.ts # 不设置 updater.channel（参见 2026-09-19-desktop-update-channel-derivation.md）
+apps/desktop/src/update-coordinator.ts # 不设置 updater.channel（参见 2026-09-19-desktop-update-channel-derivation.md）；
+# app-update.yml 为 provider: github 时不装上游的 feed 头部扩展（该扩展只接受 GenericProvider）。
+apps/desktop/tests/update-coordinator.spec.ts # provider=github 跳过头部扩展的读取用例
 # fork 只发布一个 Linux feed；preload 标记渠道不可切换，共享 Settings UI 因而不注册选择器。
 apps/desktop/src/preload-app.ts # channels.selectable=false：保留状态/错误恢复，隐藏单一 feed 的选择器
 apps/desktop/tests/preload-app.spec.ts # 断言 channels.selectable=false 且保留 scoped 更新状态
@@ -130,6 +132,7 @@ packages/experimental/webworker-runtime/tsdown.config.ts # noExternal → deps.a
 # 等生成数据，以及仅改裁剪链接的 Notes/README，仍按生成/文档流程处理。
 apps/desktop/scripts/prepare-dsh.ts # Linux 运行时准备重写：Electron RunAsNode、prepare-dsh 包集合、原生指纹补丁、smoke/verify
 apps/desktop/scripts/dev.ts # 开发启动不再调用上游的 preparePrimaryRuntime（primary-runtime 已裁剪）
+apps/desktop/tests/dev.spec.ts # 桩宿主固定 DSH_DESKTOP_TARGET_PLATFORM/ARCH=linux/x64，fork 只接受 linux-x64 目标
 apps/desktop/scripts/development-project.ts # target 类型收窄为 DesktopBuildTargetName（linux-x64）
 apps/desktop/scripts/desktop-build-paths.d.mts # DesktopBuildTargetName = 'linux-x64'；去掉 mac/win 目标类型
 apps/desktop/src/project-manager.ts # 从 pnpm-workspace.yaml 读取 patchedDependencies，写入运行时 workspace overrides
@@ -147,7 +150,7 @@ apps/web/vite.config.ts # 桌面 Web 构建的 chunkSizeWarningLimit=800
 benchmarks/tsdown.config.ts # 新增 client-bundle-composition worker 构建入口
 scripts/libreoffice-packages.d.mts # officeAsarUnpackPatterns 的公开类型
 scripts/libreoffice-packages.mjs # 按 Office 完整闭包生成 asarUnpack 模式
-scripts/rescope-vendor.ts # fork 快照/测试文件的 vendor rescope 例外
+scripts/rescope-vendor.ts # fork 快照/测试文件的 vendor rescope 例外；升级指南里的 `cordis` preset id 与 `cordis.patch.yml` 文件名
 scripts/verify-repository-references.spec.ts # python/sdk/uv.lock 的引用扫描豁免用例
 scripts/verify-repository-references.ts # 排除 python/sdk/uv.lock 的生成数字
 THIRD_PARTY_NOTICES.md # 移除 COS/notarize、补录 libreoffice-kit 补丁
@@ -189,8 +192,9 @@ apps/desktop/tests/core-package-set.spec.ts
 # Electron 的 asar 垫层把归档内缺失目录 lstat 成 null（违反 throwIfNoEntry 契约），
 # office-kit 的 createEnginePackageResolver 用 !== undefined 判定，把未随包发布的
 # Linux 原生引擎误读为「安装不完整」并拒绝 WASM 回退——上游 rc.2 的 office-kit 重构
-# 引入；kit 补丁（patches/@deepseek-ai__libreoffice-kit@0.2.3.patch）覆盖不到
+# 引入；kit 补丁（patches/@deepseek-ai__libreoffice-kit@0.2.4.patch）覆盖不到
 # provider 侧副本。上游收紧该解析器后，随合并退役本条与对应的 office-kit 修复提交。
 packages/document/office-kit/src/locate.ts # Boolean() 判空：null 视为包不存在，保留 WASM 回退；真实目录与 EACCES 行为不变
 packages/document/office-kit/tests/engine-package.spec.ts # null-as-absent 回归用例，兼作上游同步后的退役探测器
-packages/document/office-kit/README.md # 补一句 asar null 行为说明（en/zh 配对）
+packages/document/office-kit/README.md # 补一句 asar null 行为说明（en/zh 配对）；0.2.4 的 poppler 渲染段随后随合并进入
+packages/document/office-kit/README.i18n.yaml # pairing hash 记录

@@ -4,7 +4,7 @@
   "description": "Electron desktop shell for a bundled dsh runtime and external plugins",
   "author": "Oissp <19642615+Oissp@users.noreply.github.com>",
   "homepage": "https://github.com/Oissp/dsh-desktop-linux",
-  "version": "0.2.3-alpha.2",
+  "version": "0.2.3-alpha.3",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -12,6 +12,7 @@
   "scripts": {
     "build": "tsc -b && pnpm run bundle",
     "bundle": "tsdown --config-loader native",
+    "build:native": "tsx native/shared-texture/scripts/build.ts",
     "dev": "tsx scripts/dev.ts",
     "start": "tsx scripts/dev.ts --skip-build",
     "prepare:runtime": "tsx scripts/prepare-runtime.ts",
@@ -35,6 +36,8 @@
     "@deepseek-ai/dsh-error": "workspace:*"
   },
   "devDependencies": {
+    "@deepseek-ai/dsh-shared-texture": "workspace:*",
+    "@deepseek-ai/dsh-brand": "workspace:*",
     "@deepseek-ai/dsh-app-boot": "workspace:*",
     "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
     "@deepseek-ai/dsh-client-ui-settings-general": "workspace:*",
@@ -53,9 +56,10 @@
     "electron-builder": "^26.17.0",
     "extract-zip": "^2.0.1",
     "js-yaml": "^4.3.2",
+    "node-api-headers": "1.9.0",
     "pnpm": "11.28.5",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sharp": "0.35.5",
     "tar": "^7.5.0",
     "typescript": "^6.0.3",
@@ -68,7 +72,7 @@
     "zod": "4.6.6",
     "@deepseek-ai/dsh-util-file-drag": "workspace:*",
     "@deepseek-ai/dsh-client-ui-file-actions": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@deepseek-ai/dsh-util-values": "workspace:*",
     "@deepseek-ai/dsh-client-connection": "workspace:*",
     "@deepseek-ai/dsh-host-authentication-desktop": "workspace:*",
     "@deepseek-ai/dsh-host-webserver": "workspace:*"
