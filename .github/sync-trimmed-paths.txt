@@ -27,6 +27,7 @@
 .github/workflows/release.yml
 .github/workflows/sandbox.yml
 .github/workflows/stale-pull-requests.yml
+.github/workflows/weighted-approval-machine.yml
 .github/workflows/weighted-approval-review-event.yml
 .github/workflows/weighted-approval.yml
 
@@ -52,7 +53,6 @@ apps/desktop/scripts/windows-sign.mjs
 # 同组还包含上游更早的一套 COS 上传管线（upload-target.ts、desktop-upload-plan.ts、
 # desktop-auto-update-environment.*）：fork 的发版由 package-deb.yml 用 gh release 直接
 # 创建 Release，没有任何步骤调用 upload:linux:x64，该管线连同其 spec 与孤儿夹具一并裁剪。
-apps/desktop/scripts/build-installed-update-worker.mjs
 apps/desktop/scripts/desktop-package-environment.d.mts
 apps/desktop/scripts/desktop-package-environment.mjs
 apps/desktop/scripts/desktop-policy-environment.d.mts
@@ -62,34 +62,15 @@ apps/desktop/scripts/desktop-upload-run.ts
 apps/desktop/scripts/electron-builder-config.d.mts
 apps/desktop/scripts/electron-builder-config.mjs
 apps/desktop/scripts/installer-directories.nsh
-apps/desktop/scripts/installed-update-builder.ts
-apps/desktop/scripts/installed-update-cos.ts
-apps/desktop/scripts/installed-update-distribution.ts
-apps/desktop/scripts/installed-update-identity.d.mts
-apps/desktop/scripts/installed-update-identity.mjs
-apps/desktop/scripts/installed-update-network.ps1
-apps/desktop/scripts/installed-update-package-content.ts
-apps/desktop/scripts/installed-update-packaging.ts
-apps/desktop/scripts/installed-update-publication.ts
-apps/desktop/scripts/installed-update-qualification.ts
-apps/desktop/scripts/installed-update-signature.d.mts
-apps/desktop/scripts/installed-update-signature.mjs
 apps/desktop/scripts/macos-app-update-config.d.mts
 apps/desktop/scripts/macos-app-update-config.mjs
 apps/desktop/scripts/macos-signing-keychain.d.mts
 apps/desktop/scripts/macos-signing-keychain.mjs
 apps/desktop/scripts/node-bin/node.cmd
-apps/desktop/scripts/package-installed-update.ts
 apps/desktop/scripts/packaging-run.d.mts
 apps/desktop/scripts/packaging-run.mjs
-apps/desktop/scripts/prepare-installed-update-application.ts
-apps/desktop/scripts/prepare-installed-update-bootstrap.ts
-apps/desktop/scripts/prepare-installed-update-network.ts
-apps/desktop/scripts/prepare-installed-update-runtime.ts
-apps/desktop/scripts/prepare-installed-update.ts
 apps/desktop/scripts/prepare-primary-runtime.ts
 apps/desktop/scripts/prepare-windows-installer.ps1
-apps/desktop/scripts/publish-installed-update.ts
 apps/desktop/scripts/sign-primary-runtime.ts
 apps/desktop/scripts/smoke-installer-directories.ps1
 apps/desktop/scripts/test-host-updates.ts
@@ -100,7 +81,6 @@ apps/desktop/scripts/test-windows-update-signature.mjs
 apps/desktop/scripts/test-workspace-updates.ts
 apps/desktop/scripts/upload-target.ts
 apps/desktop/scripts/upload-with-credentials.ps1
-apps/desktop/scripts/verify-installed-update-package.ts
 apps/desktop/scripts/windows-directory-installer.d.mts
 apps/desktop/scripts/windows-directory-installer.mjs
 apps/desktop/scripts/windows-runtime-signature.d.mts
@@ -116,17 +96,6 @@ apps/desktop/tests/desktop-policy-environment.spec.ts
 apps/desktop/tests/desktop-upload-plan.spec.ts
 apps/desktop/tests/desktop-upload-run.spec.ts
 apps/desktop/tests/installer-packaging.spec.ts
-apps/desktop/tests/installed-update-bootstrap.spec.ts
-apps/desktop/tests/installed-update-builder.spec.ts
-apps/desktop/tests/installed-update-cos.spec.ts
-apps/desktop/tests/installed-update-distribution.spec.ts
-apps/desktop/tests/installed-update-network.spec.ts
-apps/desktop/tests/installed-update-package-content.spec.ts
-apps/desktop/tests/installed-update-packaging.spec.ts
-apps/desktop/tests/installed-update-publication.spec.ts
-apps/desktop/tests/installed-update-qualification.spec.ts
-apps/desktop/tests/installed-update-runtime.spec.ts
-apps/desktop/tests/installed-update-signature.spec.ts
 apps/desktop/tests/macos-app-update-config.spec.ts
 apps/desktop/tests/macos-notarized-application.spec.ts
 apps/desktop/tests/macos-runtime.spec.ts
@@ -143,15 +112,11 @@ apps/desktop/tests/windows-sign.spec.ts
 apps/desktop/tests/windows-signing-preflight.spec.ts
 apps/desktop/tests/windows-signing-state.spec.ts
 apps/desktop/tests/windows-update-publisher.spec.ts
-apps/desktop/tests/installed-update/
 # installed-update 的操作手册与验收记录：描述的脚本/流程已随 mac/win 管线裁剪，
 # README 与对应 Agent Note 整组不入 fork（双语链接互相指向，需整组同裁）。
 apps/desktop/tests/README.md
 apps/desktop/tests/README.zh.md
 apps/desktop/tests/README.i18n.yaml
-.agents/notes/implemented/testing/2026-09-14-desktop-installed-update-materials.md
-.agents/notes/implemented/testing/2026-09-14-desktop-installed-update-materials.zh.md
-.agents/notes/implemented/testing/2026-09-14-desktop-installed-update-materials.i18n.yaml
 .agents/notes/implemented/testing/2026-09-14-desktop-installed-update-journal.md
 .agents/notes/implemented/testing/2026-09-14-desktop-installed-update-journal.zh.md
 .agents/notes/implemented/testing/2026-09-14-desktop-installed-update-journal.i18n.yaml
@@ -161,6 +126,10 @@ apps/desktop/tests/README.i18n.yaml
 
 # 上游归档的同一组 Note（归档迁移把 implemented/ 路径换成 archived/ 路径）：
 # 合并时以「重命名 + fork 侧删除」的形式到达，需按归档路径再次删除。
+# 0.2.3-alpha.3 把 installed-update-materials 归入 archived/testing/。
+.agents/notes/archived/testing/2026-09-14-desktop-installed-update-materials.md
+.agents/notes/archived/testing/2026-09-14-desktop-installed-update-materials.zh.md
+.agents/notes/archived/testing/2026-09-14-desktop-installed-update-materials.i18n.yaml
 # 0.2.0-rc.2 同步新增 cos-upload-transport：描述 COS 上传传输，随该管线一并裁剪。
 .agents/notes/archived/architecture/2026-09-16-desktop-cos-upload-transport.md
 .agents/notes/archived/architecture/2026-09-16-desktop-cos-upload-transport.zh.md
@@ -247,15 +216,6 @@ apps/desktop/tests/expected/test-release-upload-win-x64.json
 apps/desktop/tests/expected/windows-uninstall.json
 apps/desktop/tests/fixtures/macos-cache-writer.mjs
 apps/desktop/tests/fixtures/windows-signing-stage.mjs
-apps/desktop/tests/installed-update/README.i18n.yaml
-apps/desktop/tests/installed-update/README.md
-apps/desktop/tests/installed-update/README.zh.md
-apps/desktop/tests/installed-update/network/README.i18n.yaml
-apps/desktop/tests/installed-update/network/README.md
-apps/desktop/tests/installed-update/network/README.zh.md
-apps/desktop/tests/installed-update/publication/README.i18n.yaml
-apps/desktop/tests/installed-update/publication/README.md
-apps/desktop/tests/installed-update/publication/README.zh.md
 apps/desktop/tests/logged-notarytool-exit.spec.ts
 apps/desktop/tests/logged-notarytool.spec.ts
 apps/desktop/tests/macos-cache-policy.spec.ts

@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-11-29-merge-0.2.3-alpha.3-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-11-29-merge-0.2.3-alpha.3-linux-desktop.md
+/agent-note-0-2-3-alpha-3-upstream-sync-shared-textures-arrive-while-the-fork-keeps-its-github-update-feed:
+  en: 4f362321ae9a6c4b
+  zh: 01ebd0a0c0778786
+/agent-note-0-2-3-alpha-3-upstream-sync-shared-textures-arrive-while-the-fork-keeps-its-github-update-feed/problem:
+  en: c9a892e2034d087a
+  zh: 2ee8311a3b34f0d2
+/agent-note-0-2-3-alpha-3-upstream-sync-shared-textures-arrive-while-the-fork-keeps-its-github-update-feed/decision:
+  en: acffa7ea7c5dcdd4
+  zh: 123e1f57af6cb8c6
+/agent-note-0-2-3-alpha-3-upstream-sync-shared-textures-arrive-while-the-fork-keeps-its-github-update-feed/alternatives-considered:
+  en: 704f7d514420d3d9
+  zh: 9673999f869ef11a
+/agent-note-0-2-3-alpha-3-upstream-sync-shared-textures-arrive-while-the-fork-keeps-its-github-update-feed/consequences:
+  en: 2801a8fbc4a410d3
+  zh: 8d74f9c5fae2c0a1
+/agent-note-0-2-3-alpha-3-upstream-sync-shared-textures-arrive-while-the-fork-keeps-its-github-update-feed/testing:
+  en: 8753aeab098397bd
+  zh: 41be81fd2d992d64

@@ -1,4 +1,7 @@
 import { EventEmitter } from 'node:events'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { AppUpdater } from 'electron-updater'
 import { DESKTOP_HOST_PROTOCOL_VERSION } from '../src/host-protocol.ts'
@@ -12,7 +15,7 @@ vi.mock('electron-updater', () => ({
   default: { autoUpdater: { autoDownload: true, autoInstallOnAppQuit: true } },
 }))
 
-const { DesktopUpdateCoordinator } = await import('../src/update-coordinator.ts')
+const { DesktopUpdateCoordinator, desktopUpdateProviderKind } = await import('../src/update-coordinator.ts')
 
 describe('desktop release metadata', () => {
   it('accepts one exact release identity for Electron and dsh', () => {
@@ -454,4 +457,19 @@ it('does not diagnose a filesystem cause from error wording alone', async () => 
   await f.coordinator.check()
   f.downloadUpdate.mockRejectedValueOnce(new Error('ENOSPC or EACCES in a remote response'))
   expect((await f.coordinator.download('1.1.0-rc.2')).downloadFailure).toBeUndefined()
+})
+
+it('reads the packaged update provider so the GitHub feed skips the generic-only header extension', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'dsh-app-update-'))
+  try {
+    expect(desktopUpdateProviderKind(root)).toBeUndefined()
+    writeFileSync(join(root, 'app-update.yml'), 'provider: generic\nurl: https://updates.example.com/\n')
+    expect(desktopUpdateProviderKind(root)).toBe('generic')
+    writeFileSync(join(root, 'app-update.yml'), 'provider: github\nowner: fixture\nrepo: fixture\n')
+    expect(desktopUpdateProviderKind(root)).toBe('github')
+    writeFileSync(join(root, 'app-update.yml'), 'owner: fixture\n')
+    expect(desktopUpdateProviderKind(root)).toBeUndefined()
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
 })

@@ -84,6 +84,7 @@ runs:
           packages/util/deque/lib
           packages/util/error/lib
           packages/util/timeout/lib
+          packages/util/values/lib
           packages/typert/protocol/lib
         key: ${{ steps.engine-key.outputs.key }}
 
@@ -125,5 +126,6 @@ runs:
           packages/util/deque/lib
           packages/util/error/lib
           packages/util/timeout/lib
+          packages/util/values/lib
           packages/typert/protocol/lib
         key: ${{ steps.engine-key.outputs.key }}
