@@ -115,7 +115,7 @@ export function apply(ctx: ClientContext): void {
       const desktopChannel = channel
       return {
         hooks: { channel: desktopChannel?.store ?? inactiveChannel },
-        ...(desktopChannel === undefined || !channelUnlockable ? {} : { unlock: () => desktopChannel.select('nightly') }),
+        ...(desktopChannel === undefined || !channelUnlockable ? {} : { unlock: () => desktopChannel.unlockNightly() }),
       }
     },
   }, CurrentVersionRow))
@@ -133,7 +133,7 @@ export function apply(ctx: ClientContext): void {
     if (channelUnlockable) {
       ctx.slots.inject('settings.general.group.updates.item', () => ctx.slots.register({
         name: 'settings.general.group.updates.item', id: 'desktop-update-channel', order: 100, locale: NS,
-        inject: () => ({ hooks: { channel: desktopChannel.store }, select: (value: 'nightly' | 'stable') => desktopChannel.select(value) }),
+        inject: () => ({ hooks: { channel: desktopChannel.store }, select: (value: 'nightly' | 'stable' | 'develop') => desktopChannel.select(value) }),
       }, DesktopChannelRow))
     }
     ctx.slots.inject('shell.overlay', () => ctx.slots.register({
