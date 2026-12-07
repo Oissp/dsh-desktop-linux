@@ -621,3 +621,13 @@ apps/desktop/tests/windows-packaging-summary.spec.ts
 apps/desktop/tests/windows-runner-boot.ps1
 apps/desktop/tests/windows-runner-processes.ps1
 apps/desktop/tests/windows-runner-recovery.ps1
+
+# ── 0.2.3-alpha.4 合并新增裁剪：advisory 插件兼容性 workflow ──
+# plugin-compat.yml 与 plugin-compat-publish.yml 的每个作业都只是上游私有仓库
+# deepseek-harness/deepseek-harness-check 的 plugin-compat action 在 master 的一次调用；
+# 该仓库在 fork 中不可见（公开 org 的 public_repos 为 0），作业因此永远取不到 action，
+# 且 types 作业的 runner 标签 dsh-ubuntu-24-04-16core 也不在 fork 的 runner 池里，
+# 在 PR 上永久排队。publish 一侧还需要 contents: write 把 token 交给上游 ref 执行。
+# scripts/ci-workflow.spec.ts 中钉住这两个 workflow 的用例随之一并删除。
+.github/workflows/plugin-compat.yml
+.github/workflows/plugin-compat-publish.yml

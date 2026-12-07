@@ -198,3 +198,9 @@ packages/document/office-kit/src/locate.ts # Boolean() 判空：null 视为包�
 packages/document/office-kit/tests/engine-package.spec.ts # null-as-absent 回归用例，兼作上游同步后的退役探测器
 packages/document/office-kit/README.md # 补一句 asar null 行为说明（en/zh 配对）；0.2.4 的 poppler 渲染段随后随合并进入
 packages/document/office-kit/README.i18n.yaml # pairing hash 记录
+
+# ── 0.2.3-alpha.4 合并：裁剪 plugin-compat workflow 后的 spec 同步 ──
+# 两个 advisory 插件兼容性 workflow 已整组裁剪（见 sync-trimmed-paths.txt 的对应段落，
+# 上游 action 仓库在 fork 不可见且 runner 标签不存在）。本文件删去钉住它们的用例块，
+# 是一处行为性修改而非裁剪，故登记在此以便下次同步重新应用。
+scripts/ci-workflow.spec.ts # 删除 describe('Plugin compatibility workflows') 用例块

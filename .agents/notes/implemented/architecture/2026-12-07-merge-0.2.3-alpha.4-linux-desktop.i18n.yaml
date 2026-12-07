@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-07-merge-0.2.3-alpha.4-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-07-merge-0.2.3-alpha.4-linux-desktop.md
+/agent-note-0-2-3-alpha-4-merge-the-fork-carries-upstream-s-compiler-work-and-keeps-its-profile-composition:
+  en: 0b705175dcafdee6
+  zh: aba71c485f0affbf
+/agent-note-0-2-3-alpha-4-merge-the-fork-carries-upstream-s-compiler-work-and-keeps-its-profile-composition/problem:
+  en: e6d0010ab9a2d732
+  zh: 3c97ec7f8e850235
+/agent-note-0-2-3-alpha-4-merge-the-fork-carries-upstream-s-compiler-work-and-keeps-its-profile-composition/decision:
+  en: df6b835c9b1a6dbf
+  zh: b284f44b79825c6d
+/agent-note-0-2-3-alpha-4-merge-the-fork-carries-upstream-s-compiler-work-and-keeps-its-profile-composition/alternatives-considered:
+  en: 81f9f960fc393767
+  zh: a9f32a614f063bee
+/agent-note-0-2-3-alpha-4-merge-the-fork-carries-upstream-s-compiler-work-and-keeps-its-profile-composition/consequences:
+  en: 6f22e4b09bfbe231
+  zh: 7086c383e0ff7045
+/agent-note-0-2-3-alpha-4-merge-the-fork-carries-upstream-s-compiler-work-and-keeps-its-profile-composition/testing:
+  en: 38be2d2f95509fe7
+  zh: cfb426be8cbff2f0
