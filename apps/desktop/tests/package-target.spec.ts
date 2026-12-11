@@ -33,6 +33,17 @@ describe('desktop package target', () => {
     expect(config.linux.syncDesktopName).toBe(true)
   })
 
+  it('pins the static AppImage toolset and unpacks the Landlock launcher', async () => {
+    const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
+    const config = createElectronBuilderConfig({ DSH_DESKTOP_APP_ID: 'com.example.desktop-test' }, 'linux', 'x64')
+    // 静态 AppImage 运行时自带 libfuse，不依赖目标机的 libfuse2；打包时从工具的
+    // runtimes/ 布局取运行时，而不是旧 FUSE2 布局。
+    expect(config.toolsets).toEqual({ appimage: '1.0.3' })
+    // Landlock 启动器由 child_process.spawn 直接执行，asar 内的文件不能作为进程入口；
+    // launcherPath() 在 Electron 下把路径改写到 app.asar.unpacked，因此必须解包。
+    expect(config.asarUnpack).toContain('**/node_modules/@deepseek-ai/node-addon-system-*/bin/landlock-run')
+  })
+
   it('registers a beforePack hook that unpacks the Office closure beside the engine glob', async () => {
     const { createElectronBuilderConfig } = await import('../electron-builder.config.mjs')
     const config = createElectronBuilderConfig({ DSH_DESKTOP_APP_ID: 'com.example.desktop-test' }, 'linux', 'x64')

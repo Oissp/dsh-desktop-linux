@@ -1,6 +1,9 @@
 /** Fixed platform and architecture identifier this build supports. */
 export type DesktopBuildTargetName = 'linux-x64'
 
+/** Targets supported by the local packaging pipeline. */
+export type DesktopBuildTarget = DesktopAutoUpdateTarget | 'linux-x64'
+
 /** Mutable target directories plus shared download and package caches. */
 export interface DesktopTargetBuildPaths {
   readonly root: string
@@ -49,6 +52,22 @@ export function desktopTargetPlatform(target: DesktopBuildTargetName): {
   readonly platform: 'linux'
   readonly arch: 'x64'
 }
+
+/**
+ * Locate Electron in the extracted target distribution.
+ * @param directory Extracted Electron directory.
+ * @param platform Target operating system.
+ * @returns Electron executable path.
+ */
+export function preparedElectronExecutable(directory: string, platform: 'darwin' | 'linux' | 'win32'): string
+
+/**
+ * Locate the executable and resources installed by electron-builder's directory target.
+ * @param artifacts Target artifact output directory.
+ * @param target Desktop build target.
+ * @returns Paths used to smoke the assembled application.
+ */
+export function unpackedDesktopPaths(artifacts: string, target: DesktopBuildTarget): { executable: string, resources: string }
 
 /**
  * Resolve the paths owned by the target selected in a packaging environment.

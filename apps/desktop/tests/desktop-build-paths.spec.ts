@@ -4,8 +4,10 @@ import {
   desktopTargetBuildPaths,
   desktopTargetPlatform,
   developmentRuntimeDirectory,
+  preparedElectronExecutable,
   resolveDesktopBuildTarget,
   resolveDesktopTargetBuildPaths,
+  unpackedDesktopPaths,
 } from '../scripts/desktop-build-paths.mjs'
 
 describe('desktop build paths', () => {
@@ -55,6 +57,15 @@ describe('desktop build paths', () => {
   it('resolves the development primary runtime from the build target', () => {
     expect(developmentRuntimeDirectory({}, 'linux', 'x64'))
       .toContain(join('targets', 'linux-x64', 'runtime', 'primary-runtime'))
+  })
+
+  it('locates the extracted and assembled Linux executables and resources', () => {
+    const paths = desktopTargetBuildPaths('linux-x64')
+    expect(preparedElectronExecutable(paths.electron, 'linux')).toBe(join(paths.electron, 'electron'))
+    const unpacked = join(paths.unsignedArtifacts, 'linux-unpacked')
+    expect(unpackedDesktopPaths(paths.unsignedArtifacts, 'linux-x64')).toEqual({
+      executable: join(unpacked, 'deepseek-harness'), resources: join(unpacked, 'resources'),
+    })
   })
 
   it('maps the linux-x64 target to the platform and architecture of the payload it prepares', () => {
