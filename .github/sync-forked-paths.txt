@@ -49,10 +49,9 @@ apps/desktop/scripts/prepare-runtime.ts # 恢复 CLI 准备步骤；导入 fork 
 # fork 从上游恢复了跨平台文件，并添加了 Linux 适配：
 # command-management.ts: pkexec 提权 + inspect() 在 Linux 上也调用 shellCommand()
 # command-manager-entry.ts: darwin||linux 合并分支（共享 symlink 逻辑）
-# prepare-cli.ts: 接受 'linux' 平台参数
+# prepare-cli.ts 已由上游采用 Linux 平台参数，条目在 0.3.0-alpha.1 合并时移除。
 apps/desktop/src/command-management.ts # pkexec 提权；inspect() 扩展到 Linux
 apps/desktop/src/command-manager-entry.ts # darwin||linux 合并分支
-apps/desktop/scripts/prepare-cli.ts # 接受 'linux' 平台
 apps/desktop/tsdown.config.ts # 恢复 command-manager-entry.js 入口
 apps/desktop/cli/dsh # Linux 启动器（fork 新增，改二进制名）
 apps/desktop-host/src/cli.ts # Windows 分支用变量路径动态导入 windows-cli-signals.ts（该文件非 Windows 被裁剪，静态导入报 TS2307）
@@ -204,3 +203,22 @@ packages/document/office-kit/README.i18n.yaml # pairing hash 记录
 # 上游 action 仓库在 fork 不可见且 runner 标签不存在）。本文件删去钉住它们的用例块，
 # 是一处行为性修改而非裁剪，故登记在此以便下次同步重新应用。
 scripts/ci-workflow.spec.ts # 删除 describe('Plugin compatibility workflows') 用例块
+
+# ── 0.3.0-alpha.1 合并：新增门禁基线的 fork 侧剪枝 ──
+# 上游 0.3.0-alpha.1 引入 verify-no-nested-ternary 与 verify-typed-errors 两个清单门禁，
+# 它们的 baseline 记录上游全部代码；fork 裁剪掉的 desktop-publisher、desktop CI 脚本
+# 等路径因此变成永不复现的条目，`--prune` 在合并树上删掉了这些条目。
+# 这两个文件只在被裁剪路径上少于上游，其余条目与上游逐条一致。
+scripts/no-nested-ternary.baseline.json # 移除被裁剪路径的嵌套三元基线条目
+scripts/typed-errors.baseline.json # 移除被裁剪路径的 typed-error 基线条目
+
+# ── 0.3.0-alpha.1 合并：Linux AppImage 与 sandbox launcher ──
+# fork 的 electron-builder.config.mjs 是 Linux-only 工厂（上游把工厂移进 desktop-publisher
+# 目录并由上游 electron-builder-config.mjs 转出），合并后新增两处：
+#   - toolsets.appimage = '1.0.3'：静态 AppImage 运行时，目标机不再需要 libfuse2；
+#   - asarUnpack 增加 node-addon-system-*/bin/landlock-run：Landlock 启动器由 spawn 执行，
+#     而 fork 把 dsh/ 打进 app.asar，asar 内文件不能作为进程入口，launcherPath() 在 Electron
+#     下改写到 app.asar.unpacked 后必须能找到该文件。
+# 上游在它自己的工厂里做了同样两件事；fork 需要在 config.mjs 里重新应用。
+# 基线条目已经存在（见上方「打包入口与构建目标」段），本次只补记新增的两处决策。
+

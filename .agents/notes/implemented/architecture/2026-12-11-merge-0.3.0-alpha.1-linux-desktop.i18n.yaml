@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-11-merge-0.3.0-alpha.1-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-11-merge-0.3.0-alpha.1-linux-desktop.md
+/agent-note-0-3-0-alpha-1-upstream-sync-upstream-ships-its-own-linux-appimage-pipeline-while-the-fork-keeps-publishing-through-github-releases:
+  en: 79342b91bb3538fe
+  zh: 67cc6fbe760f0a32
+/agent-note-0-3-0-alpha-1-upstream-sync-upstream-ships-its-own-linux-appimage-pipeline-while-the-fork-keeps-publishing-through-github-releases/problem:
+  en: 3afd654e369cb714
+  zh: 24ffb52ec2ccf0f6
+/agent-note-0-3-0-alpha-1-upstream-sync-upstream-ships-its-own-linux-appimage-pipeline-while-the-fork-keeps-publishing-through-github-releases/decision:
+  en: 12304f0fdde86e44
+  zh: f6d91b4fa1680331
+/agent-note-0-3-0-alpha-1-upstream-sync-upstream-ships-its-own-linux-appimage-pipeline-while-the-fork-keeps-publishing-through-github-releases/alternatives-considered:
+  en: 3588ab221c5693ff
+  zh: 73bc8cf4eb5ffe4a
+/agent-note-0-3-0-alpha-1-upstream-sync-upstream-ships-its-own-linux-appimage-pipeline-while-the-fork-keeps-publishing-through-github-releases/consequences:
+  en: 316ad5890b263563
+  zh: f52af0dff857618d
+/agent-note-0-3-0-alpha-1-upstream-sync-upstream-ships-its-own-linux-appimage-pipeline-while-the-fork-keeps-publishing-through-github-releases/testing:
+  en: b7598f5fe89b3db4
+  zh: 709f1631fb489707

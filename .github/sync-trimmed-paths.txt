@@ -631,3 +631,23 @@ apps/desktop/tests/windows-runner-recovery.ps1
 # scripts/ci-workflow.spec.ts 中钉住这两个 workflow 的用例随之一并删除。
 .github/workflows/plugin-compat.yml
 .github/workflows/plugin-compat-publish.yml
+
+# ── 0.3.0-alpha.1 合并新增裁剪：上游 Linux 打包 runner 与内部 ARM runtime ──
+# 上游为出官方 AppImage 搭了专用 CI：linux-package.yml 要求自托管 runner 标签
+# dsh-linux-package（CI4web 上的 Hyper-V 虚机 dsh-ci-linux-x64）、zip 与 ci4web-package
+# 并发组，配套 packaging/linux-runner 的 PowerShell/seed 虚机脚本；dsh-internal-release.yml
+# 与 dsh-linux-arm-runtime.yml 走内网 API 构建五平台 runtime，runner 标签落在 fork 也没有的
+# dsh-mac-package-trial 上，并需要 DSH_PACKAGE_API_TOKEN。fork 的发版由 package-deb.yml 在
+# 托管 ubuntu-24.04 上直接构建 .deb + AppImage 并发布到独立 Release 仓库，这三条 workflow
+# 与它们的 runner 脚本、内网下载脚本、钉住它们的 spec 都无法运行。
+# .env.linux.example 与 config/linux-packaging/*.env.example 是上述 preset 流程的样例：
+# fork 不需要 preset（无签名、无 COS 上传、无内网 origin），保留它们只会让
+# `DSH_PACKAGING_PRESET` 指向一个 fork 从不读取的目录。
+.github/workflows/linux-package.yml
+.github/workflows/dsh-internal-release.yml
+.github/workflows/dsh-linux-arm-runtime.yml
+apps/desktop/.env.linux.example
+apps/desktop/config/linux-packaging/
+apps/desktop/packaging/linux-runner/
+scripts/internal-linux-arm-runtime.py
+scripts/linux-package-workflow.spec.ts

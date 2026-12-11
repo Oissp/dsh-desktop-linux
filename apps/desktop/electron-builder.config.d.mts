@@ -15,6 +15,8 @@ export interface DesktopElectronBuilderConfig {
   ]
   readonly electronDist: string
   readonly asarUnpack: readonly string[]
+  /** Pinned AppImage toolset; the static runtime avoids a target-machine libfuse2 dependency. */
+  readonly toolsets: { readonly appimage: '1.0.3' }
   readonly beforePack: (context: unknown) => Promise<void>
   readonly extraMetadata: {
     readonly desktopName: string

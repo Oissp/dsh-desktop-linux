@@ -55,6 +55,10 @@ export function createElectronBuilderConfig(
       '**/*.so.*',
       '**/spawn-helper',
       '**/@vscode/ripgrep-*/bin/rg',
+      // Landlock 启动器是 spawn 直接执行的二进制，asar 内的文件无法作为进程入口启动；
+      // launcherPath() 在 Electron 下把路径改写到 app.asar.unpacked，因此这里必须解包。
+      // 缺这条时 Linux 打包版的沙箱一律报不可用（bwrap/libreoffice 之外的另一条路径）。
+      '**/node_modules/@deepseek-ai/node-addon-system-*/bin/landlock-run',
       '**/node_modules/@deepseek-ai/libreoffice-kit-*/**/*',
     ],
     // 上面的通配只命中引擎包（libreoffice-kit-*），kit 本体及其运行时依赖仍会进入 asar。
@@ -78,6 +82,9 @@ export function createElectronBuilderConfig(
       { from: 'build/icon-white.png', to: 'icon-white.png' },
       { from: 'build/tray-white.png', to: 'tray-white.png' },
     ],
+    // 静态 AppImage 运行时，不再依赖目标机的 libfuse2（新版发行版默认不装）。
+    // 升级后首次以普通用户启动需要复验，见 packaging/README 的上游说明。
+    toolsets: { appimage: '1.0.3' },
     linux: {
       category: 'Development',
       // scoped 包名 @deepseek-ai/dsh-desktop 会被 electron-builder 算成非法的
