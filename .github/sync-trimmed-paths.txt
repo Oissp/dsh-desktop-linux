@@ -651,3 +651,11 @@ apps/desktop/config/linux-packaging/
 apps/desktop/packaging/linux-runner/
 scripts/internal-linux-arm-runtime.py
 scripts/linux-package-workflow.spec.ts
+
+# ── 0.3.0-rc.1 合并新增裁剪：Windows 自动更新 CUA helper 验证手册 ──
+# windows-update-cua-helper.md 是 Windows x64 NSIS 包的升级验证手册：安装器目录替换、
+# .asar.unpacked helper 与 kill-on-close Job 全在 Windows 打包与运行时链路上。它引用的
+# installer.nsh、installer-directories.nsh、windows-asar-unpack.mjs 与 tests/README 双语对
+# 都在本清单内，fork 从不构建 NSIS 包。手册自身的链接在 fork 里因此全部无法解析，
+# 保留它只会带回一份描述不存在脚本的操作说明。
+apps/desktop/tests/windows-update-cua-helper.md
