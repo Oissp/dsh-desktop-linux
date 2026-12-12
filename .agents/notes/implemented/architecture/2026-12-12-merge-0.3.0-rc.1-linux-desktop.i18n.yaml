@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-12-merge-0.3.0-rc.1-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-12-merge-0.3.0-rc.1-linux-desktop.md
+/agent-note-0-3-0-rc-1-upstream-sync-a-small-release-delta-that-touches-no-shell-code-and-a-windows-only-test-manual-that-leaves-the-tree:
+  en: dc144a5696d33700
+  zh: 7a06e37341c5f68d
+/agent-note-0-3-0-rc-1-upstream-sync-a-small-release-delta-that-touches-no-shell-code-and-a-windows-only-test-manual-that-leaves-the-tree/problem:
+  en: cb55c847a3b17395
+  zh: a19173065a47ae2a
+/agent-note-0-3-0-rc-1-upstream-sync-a-small-release-delta-that-touches-no-shell-code-and-a-windows-only-test-manual-that-leaves-the-tree/decision:
+  en: 8f9f142815f4fe98
+  zh: 3d45d811ceb7de3e
+/agent-note-0-3-0-rc-1-upstream-sync-a-small-release-delta-that-touches-no-shell-code-and-a-windows-only-test-manual-that-leaves-the-tree/alternatives-considered:
+  en: 9250a8e0ea001752
+  zh: a4e80f28423a748f
+/agent-note-0-3-0-rc-1-upstream-sync-a-small-release-delta-that-touches-no-shell-code-and-a-windows-only-test-manual-that-leaves-the-tree/consequences:
+  en: 06156720b257246a
+  zh: 8f79dd7d38ff4fbb
+/agent-note-0-3-0-rc-1-upstream-sync-a-small-release-delta-that-touches-no-shell-code-and-a-windows-only-test-manual-that-leaves-the-tree/testing:
+  en: 552e606fb85e730e
+  zh: ba836782d8162eff
