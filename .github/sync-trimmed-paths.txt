@@ -117,16 +117,18 @@ apps/desktop/tests/windows-update-publisher.spec.ts
 apps/desktop/tests/README.md
 apps/desktop/tests/README.zh.md
 apps/desktop/tests/README.i18n.yaml
-.agents/notes/implemented/testing/2026-09-14-desktop-installed-update-journal.md
-.agents/notes/implemented/testing/2026-09-14-desktop-installed-update-journal.zh.md
-.agents/notes/implemented/testing/2026-09-14-desktop-installed-update-journal.i18n.yaml
-.agents/notes/implemented/testing/2026-09-10-desktop-local-updater-qualification.md
-.agents/notes/implemented/testing/2026-09-10-desktop-local-updater-qualification.zh.md
-.agents/notes/implemented/testing/2026-09-10-desktop-local-updater-qualification.i18n.yaml
+.agents/notes/archived/testing/2026-09-14-desktop-installed-update-journal.md
+.agents/notes/archived/testing/2026-09-14-desktop-installed-update-journal.zh.md
+.agents/notes/archived/testing/2026-09-14-desktop-installed-update-journal.i18n.yaml
+.agents/notes/archived/testing/2026-09-10-desktop-local-updater-qualification.md
+.agents/notes/archived/testing/2026-09-10-desktop-local-updater-qualification.zh.md
+.agents/notes/archived/testing/2026-09-10-desktop-local-updater-qualification.i18n.yaml
 
 # 上游归档的同一组 Note（归档迁移把 implemented/ 路径换成 archived/ 路径）：
 # 合并时以「重命名 + fork 侧删除」的形式到达，需按归档路径再次删除。
-# 0.2.3-alpha.3 把 installed-update-materials 归入 archived/testing/。
+# 0.2.3-alpha.3 把 installed-update-materials 归入 archived/testing/；
+# 0.3.0-rc.2 的归档迁移把 installed-update-journal 与 local-updater-qualification 也一并迁入，
+# 上面两条条目因此按归档路径记录。
 .agents/notes/archived/testing/2026-09-14-desktop-installed-update-materials.md
 .agents/notes/archived/testing/2026-09-14-desktop-installed-update-materials.zh.md
 .agents/notes/archived/testing/2026-09-14-desktop-installed-update-materials.i18n.yaml
@@ -659,3 +661,12 @@ scripts/linux-package-workflow.spec.ts
 # 都在本清单内，fork 从不构建 NSIS 包。手册自身的链接在 fork 里因此全部无法解析，
 # 保留它只会带回一份描述不存在脚本的操作说明。
 apps/desktop/tests/windows-update-cua-helper.md
+
+# ── 0.3.0-rc.2 合并新增裁剪：npm 发布的 Windows CUA helper 签名入口 ──
+# sign-windows.ts 导入 apps/desktop/scripts 下的 packaging-run、packaging-step、
+# windows-runtime-signature、windows-sign、windows-signing-stage 与 desktop-package-environment，
+# 这六个模块都是 Windows/macOS 签名与打包链路的一部分，已在本清单内逐条裁剪；入口文件留在树里
+# 会让 host 聚合检查在导入阶段即报 TS2307。它配套的 sign-windows.spec.ts 同样按这些模块打桩，
+# 一并裁剪。Windows helper 的产物校验（verify-windows.ts）不依赖签名模块，仍然保留。
+scripts/cua-helper/sign-windows.ts
+scripts/cua-helper/sign-windows.spec.ts

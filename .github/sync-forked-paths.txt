@@ -111,7 +111,7 @@ apps/desktop/docs/diagnostics/README.zh.md # 同上
 # 上游让中英文两侧分别链接各自语言的 apps/desktop/packaging/README（该文件在 fork 中被裁剪），
 # 配对检查因此无法把两个语言侧折叠成同一语义目标。中文页改为链接英文目标，与英文页一致；
 # 该目标在两种语言里都被裁剪，链接由裁剪清单豁免。
-packages/experimental/cua-macos/native/README.zh.md # macOS 打包配置链接指向英文目标
+packages/computer-use/cua-macos/native/README.zh.md # macOS 打包配置链接指向英文目标（0.3.0-rc.2 起随 cua 包组迁入 packages/computer-use/）
 
 # ── 0.2.2-alpha.3 合并补录 ──
 # 本次合并在 fork 修改基线上补充/修正的条目；锁文件与自动生成的基线数据不在此列。
