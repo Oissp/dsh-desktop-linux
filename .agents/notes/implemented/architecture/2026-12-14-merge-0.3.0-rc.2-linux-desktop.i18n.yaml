@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-14-merge-0.3.0-rc.2-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-14-merge-0.3.0-rc.2-linux-desktop.md
+/agent-note-0-3-0-rc-2-upstream-sync-computer-use-and-shared-texture-become-first-class-package-groups-while-the-fork-s-baselines-move-with-them:
+  en: f687da3aa8d1bd52
+  zh: 86dab2d3797afbc2
+/agent-note-0-3-0-rc-2-upstream-sync-computer-use-and-shared-texture-become-first-class-package-groups-while-the-fork-s-baselines-move-with-them/problem:
+  en: 23ca9f608b2d26aa
+  zh: 863eb9c03d4e4411
+/agent-note-0-3-0-rc-2-upstream-sync-computer-use-and-shared-texture-become-first-class-package-groups-while-the-fork-s-baselines-move-with-them/decision:
+  en: 5f14f43ca44b52f5
+  zh: 943a87e7e6cdf067
+/agent-note-0-3-0-rc-2-upstream-sync-computer-use-and-shared-texture-become-first-class-package-groups-while-the-fork-s-baselines-move-with-them/alternatives-considered:
+  en: 4c5d51d539570fdb
+  zh: e39ea26eb6350ea2
+/agent-note-0-3-0-rc-2-upstream-sync-computer-use-and-shared-texture-become-first-class-package-groups-while-the-fork-s-baselines-move-with-them/consequences:
+  en: 0ba54dd253edaedf
+  zh: f323b1040e1b75d4
+/agent-note-0-3-0-rc-2-upstream-sync-computer-use-and-shared-texture-become-first-class-package-groups-while-the-fork-s-baselines-move-with-them/testing:
+  en: edbb8839a0a7e364
+  zh: a5885a0e6cd6e0bd
