@@ -14,7 +14,7 @@ Status: implemented
 
 [Desktop 设置规则](../../../../apps/desktop/README.zh.md#local-desktop-settings)区分公开渠道 `stable`、`develop` 与需要主动启用的 `nightly`。旧文件无法证明用户主动选择过每日构建。迁移必须保留明确的选择，不能从安装包标记或版本后缀推断用户意愿。
 
-[打包流程](../../../../apps/desktop/packaging/README.zh.md)将 `DSH_DESKTOP_UPDATE_CHANNEL` 默认为 `stable`。发布方独立于签名安装包的标记选择更新源。回滚使用 `DESKTOP_PUBLISH_ROUTE.channel` 而非 `manifest.source.channel`，确保恢复实际收到该版本的发布路径。
+[打包流程](../../../../apps/desktop/packaging/README.md)将 `DSH_DESKTOP_UPDATE_CHANNEL` 默认为 `stable`。发布方独立于签名安装包的标记选择更新源。回滚使用 `DESKTOP_PUBLISH_ROUTE.channel` 而非 `manifest.source.channel`，确保恢复实际收到该版本的发布路径。
 
 启动时给新设置写入 `"version": "1"` 并原地迁移有效的无版本设置。迁移移除无版本的 `updates.channelUnlocked`，将无版本的 `nightly` 选择重置为 `stable`。格式错误或不受支持的文档保持原样。版本 `"1"` 与 `updates.channelUnlocked: true` 同时存在才允许选择 `nightly`。选择公开渠道既不会授予也不会撤销该资格。
 

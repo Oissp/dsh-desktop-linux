@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/archived/architecture/2026-08-25-electron-desktop-packaging-and-updates.md
-2026-08-25-electron-desktop-packaging-and-updates.md: 9a0f28fb929399b8484232bc8ccb7b6f75b31e05
-2026-08-25-electron-desktop-packaging-and-updates.zh.md: f001b7ad8e33b0cb6855a573e71acd55c11f1d74
+2026-08-25-electron-desktop-packaging-and-updates.md: 64841a7f4663eaf7dc9945d10274318248995419
+2026-08-25-electron-desktop-packaging-and-updates.zh.md: d89b988009feaf22f9fa63e6f100c628d1a7f347

@@ -24,7 +24,7 @@ Desktop 按[当前运行时参考](../../../../apps/desktop/README.zh.md)使用 
 
 共享 `initProfile` 创建缺失的 profile 文件并保留现有内容。Host 通过 `createRuntimeResolution` 计算 runtime resolution，并通过 `PluginPackages` 安装它，不写入 fallback 链接。pnpm 管理的目录保持优先。Desktop 不维护第二套运行时状态、锁文件哈希或链接协调机制。
 
-早期的私有传输使用分帧字节管道，避免监听端口、Base64 膨胀与跨版本 V8 序列化。复用 Web 实现需要监听器，由 Web Host 负责服务和认证。[打包参考](../../../../apps/desktop/packaging/README.zh.md)规定发布身份和签名。Electron 保留原生外壳和进程的管理职责。
+早期的私有传输使用分帧字节管道，避免监听端口、Base64 膨胀与跨版本 V8 序列化。复用 Web 实现需要监听器，由 Web Host 负责服务和认证。[打包参考](../../../../apps/desktop/packaging/README.md)规定发布身份和签名。Electron 保留原生外壳和进程的管理职责。
 
 本地应用的原生目录选择通过窄 preload IPC 调用 Electron 的窗口所属对话框。Main 仅接受当前应用窗口中位于 `dsh-app://app` 的主框架请求；shell、远程页面和子框架均不能调用。并发请求共用待完成的对话框，窗口销毁后丢弃选择结果。Web 后端选择和 Host 浏览由共享实现负责。
 

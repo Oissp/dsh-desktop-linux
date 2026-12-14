@@ -659,3 +659,12 @@ scripts/linux-package-workflow.spec.ts
 # 都在本清单内，fork 从不构建 NSIS 包。手册自身的链接在 fork 里因此全部无法解析，
 # 保留它只会带回一份描述不存在脚本的操作说明。
 apps/desktop/tests/windows-update-cua-helper.md
+
+# ── 0.3.0-rc.2 合并新增裁剪：npm 发布的 Windows CUA helper 签名入口 ──
+# sign-windows.ts 导入 apps/desktop/scripts 下的 packaging-run、packaging-step、
+# windows-runtime-signature、windows-sign、windows-signing-stage 与 desktop-package-environment，
+# 这六个模块都是 Windows/macOS 签名与打包链路的一部分，已在本清单内逐条裁剪；入口文件留在树里
+# 会让 host 聚合检查在导入阶段即报 TS2307。它配套的 sign-windows.spec.ts 同样按这些模块打桩，
+# 一并裁剪。Windows helper 的产物校验（verify-windows.ts）不依赖签名模块，仍然保留。
+scripts/cua-helper/sign-windows.ts
+scripts/cua-helper/sign-windows.spec.ts
