@@ -134,6 +134,11 @@ apps/desktop/tests/core-package-set.spec.ts # patchedDependencies 版本 pin 的
 apps/desktop/tests/desktop-build-paths.spec.ts # 只覆盖 linux-x64 的目标目录布局
 apps/desktop/tests/development-project.spec.ts # 目标改为 linux-x64，断言 linux/x64 描述符
 apps/desktop/tests/package-target.spec.ts # builder-only 的运行时闭包与 shell import 断言
+# 0.3.0-rc.3 后：fork 的 AppImage 桌面模板名来自打包的 desktopName（appId），
+# 与上游硬编码的 deepseek-harness.desktop 不同；注册时发现打包模板并按它的名字写入
+# 托管入口。注册用例覆盖按模板名发现与缺失模板拒绝。
+apps/desktop/src/linux-appimage-entry.ts # 按打包 desktopName 发现桌面模板；优先上游 deepseek-harness.desktop
+apps/desktop/tests/linux-appimage-entry.spec.ts # 追加 AppImage 模板名与缺失模板拒绝用例
 apps/desktop/tests/preload-theme.client.spec.ts # Linux/Windows 不发送 nativeThemeSet，只有 macOS 发送
 apps/desktop/tests/update-attention.spec.ts # 跟随 locale getter 构造函数
 apps/web/vite.config.ts # 桌面 Web 构建的 chunkSizeWarningLimit=800

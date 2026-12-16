@@ -4,7 +4,7 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { randomUUID } from 'node:crypto'
 import { constants } from 'node:fs'
-import { access, lstat, mkdir, readFile, readlink, rename, symlink, unlink } from 'node:fs/promises'
+import { access, lstat, mkdir, readdir, readFile, readlink, rename, symlink, unlink } from 'node:fs/promises'
 import { dirname, isAbsolute, join } from 'node:path'
 import { writeFileAtomic } from '@deepseek-ai/dsh-atomic-write'
 
@@ -31,19 +31,36 @@ export async function installLinuxAppImageEntry(dataHome: string, image: string,
   if (info && !info.isFile()) return
   const previous = info ? await readFile(entry, 'utf8') : undefined
   if (previous !== undefined && !previous.split('\n').includes(owned)) return
-  const executable = launch.replace(/["$`\\]/gu, '\\$&').replaceAll('\\', '\\\\').replaceAll('%', '%%')
-  const execLine = `Exec=/usr/bin/env -- "${executable}" %u`
-  const template = await readFile(join(resources, '..', 'deepseek-harness.desktop'), 'utf8')
-  if (!/^Exec=.+$/mu.test(template)) {
+  // electron-builder names the staged desktop template from the packaged desktopName (appId in this fork).
+  const template = await readDesktopTemplate(resources)
+  if (!/^Exec=.+$/mu.test(template.content)) {
     throw /* plain-error: The packaged desktop template must declare its Exec command. */ new Error('AppImage desktop entry is missing Exec')
   }
+  const executable = launch.replace(/["$`\\]/gu, '\\$&').replaceAll('\\', '\\\\').replaceAll('%', '%%')
+  const execLine = `Exec=/usr/bin/env -- "${executable}" %u`
   const iconPath = join(dataHome, 'pixmaps/deepseek-harness.png')
   const iconValue = iconPath.replaceAll('\\', '\\\\').replaceAll('\n', '\\n').replaceAll('\r', '\\r').replaceAll('\t', '\\t')
   // GIO resolves the first Exec token before expanding %% in launcher paths.
-  const content = template.replace(/^Icon=.+$/mu, () => `Icon=${iconValue}`).replace(/^Exec=.+$/mu, () => `${execLine}\n${owned}`)
+  const content = template.content.replace(/^Icon=.+$/mu, () => `Icon=${iconValue}`).replace(/^Exec=.+$/mu, () => `${execLine}\n${owned}`)
   await writeFileAtomic(iconPath, await readFile(join(resources, 'icon.png')), { mode: 0o644 })
   if (previous !== content) await writeFileAtomic(entry, content, { mode: 0o644 })
   await refresh(dirname(entry))
+}
+
+async function readDesktopTemplate(resources: string): Promise<{ name: string; content: string }> {
+  const root = join(resources, '..')
+  const entries = await readdir(root, { withFileTypes: true })
+  const names = entries.filter(entry => entry.isFile() && entry.name.endsWith('.desktop')).map(entry => entry.name)
+  // Upstream's packaged desktopName stays preferred; the fork packages the template under its appId.
+  let name = 'deepseek-harness.desktop'
+  if (!names.includes(name)) {
+    const [only] = names
+    if (only === undefined || names.length !== 1) {
+      throw /* plain-error: electron-builder stages one desktop template at the AppImage root. */ new Error('AppImage desktop entry is missing or ambiguous')
+    }
+    name = only
+  }
+  return { name, content: await readFile(join(root, name), 'utf8') }
 }
 
 async function updateLaunch(dataHome: string, image: string): Promise<string> {

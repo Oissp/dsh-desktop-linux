@@ -120,7 +120,7 @@ app.setAppLogsPath()
 
 if (process.platform === 'linux' && app.isPackaged) {
   app.on('browser-window-created', (_event, window) => {
-    window.setIcon(join(process.resourcesPath, 'icon.png'))
+    window.setIcon(linuxWindowIconPath(iconAppearance))
   })
 }
 

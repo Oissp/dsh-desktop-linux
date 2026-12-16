@@ -70,6 +70,25 @@ it.runIf(process.platform === 'linux')('registers the outer AppImage, refreshes 
   expect(await readFile(launch, 'utf8')).toBe('user file')
 })
 
+it.runIf(process.platform === 'linux')('uses the staged desktop template name and rejects a root without one', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'appimage-template-'))
+  fixtures.push(root)
+  const resources = join(root, 'resources')
+  const data = join(root, 'user-data')
+  const refresh = vi.fn(async (_directory: string) => {})
+  await mkdir(resources)
+  await writeFile(join(resources, 'icon.png'), 'icon-bytes')
+  await expect(installLinuxAppImageEntry(data, join(root, 'dsh.AppImage'), resources, refresh))
+    .rejects.toThrow('AppImage desktop entry is missing or ambiguous')
+  await writeFile(join(root, 'com.deepseek.harness.desktop'),
+    '[Desktop Entry]\nExec=AppRun %U\nIcon=deepseek-harness\nMimeType=x-scheme-handler/dsh;\nStartupWMClass=com.deepseek.harness\n')
+  await installLinuxAppImageEntry(data, join(root, 'dsh.AppImage'), resources, refresh)
+  const entry = await readFile(join(data, 'applications/deepseek-harness.desktop'), 'utf8')
+  expect(entry).toContain('Exec=/usr/bin/env --')
+  expect(entry).toContain('MimeType=x-scheme-handler/dsh;')
+  expect(entry).toContain('StartupWMClass=com.deepseek.harness')
+})
+
 it.runIf(process.platform === 'linux')('adopts only an executable same-build move and updates the install path after download', async () => {
   const root = await mkdtemp(join(tmpdir(), 'appimage-move-'))
   fixtures.push(root)
