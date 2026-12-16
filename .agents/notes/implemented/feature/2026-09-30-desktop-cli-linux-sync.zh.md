@@ -4,6 +4,8 @@ Status: implemented
 
 [English](2026-09-30-desktop-cli-linux-sync.md) | 中文
 
+下文的 Linux 提权与 `/usr/local/bin` 决策已被 [0.3.0-rc.3 上游合并记录](../architecture/2026-12-16-merge-0.3.0-rc.3-linux-desktop.zh.md) 取代：上游自带基于 AppImage 的 Linux 命令管理，fork 的 `pkexec` 适配随之退役；启动器与 worker bundle 的决策仍然有效。
+
 ## Problem
 
 上游 0.2.0-rc.2 新增「管理 dsh 命令」(desktop-cli) 功能，让用户从终端直接运行 Desktop 内置的 dsh CLI。该功能在 `main.ts` 菜单中 gate 为 `darwin || win32`，`prepareDesktopCli()` 只接受 `darwin/win32`，两个启动器分别是 macOS app bundle 脚本与 Windows `.cmd`。fork 在 0.2.0-rc.2 合并时裁剪了全部相关文件，Linux 上没有任何代码路径。

@@ -4,6 +4,8 @@ Status: implemented
 
 English | [中文](2026-09-30-desktop-cli-linux-sync.zh.md)
 
+The Linux elevation and `/usr/local/bin` decisions below are superseded by [the 0.3.0-rc.3 upstream sync](../architecture/2026-12-16-merge-0.3.0-rc.3-linux-desktop.md), where upstream shipped AppImage-backed Linux command management and the fork retired its `pkexec` adaptation; the launcher and worker-bundle decisions remain active.
+
 ## Problem
 
 Upstream 0.2.0-rc.2 added **Manage dsh Command** (desktop-cli), which runs Desktop's bundled dsh CLI from a terminal. The feature gates its menu entry on `darwin || win32` in `main.ts`, `prepareDesktopCli()` accepts only `darwin` and `win32`, and its two launchers are a macOS application-bundle script and a Windows `.cmd`. The fork trimmed every related file in the 0.2.0-rc.2 merge, leaving no Linux code path.

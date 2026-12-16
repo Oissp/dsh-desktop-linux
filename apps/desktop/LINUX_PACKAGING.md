@@ -105,7 +105,7 @@ DSH_DESKTOP_LINUX_FORMATS=AppImage pnpm run package:desktop:linux:x64:builder
 - `app-update.yml` 指向 `Oissp/dsh-desktop-linux-release` 且 `provider: github`
 - `app-update.yml` 不含 GitHub token
 - 运行时图标四件套存在（`icon-dark/tray-dark/icon-white/tray-white`）
-- `.desktop` 启动项的 `StartupWMClass` 与窗口 `WM_CLASS` 一致
+- `.desktop` 启动项的 `StartupWMClass` 与窗口 `WM_CLASS` 一致，并含 `MimeType=x-scheme-handler/dsh;`
 - 裁剪清单完整性（mac/win 专有文件不进入 fork 代码树）
 
 ## 运行时内容
@@ -116,7 +116,7 @@ DSH_DESKTOP_LINUX_FORMATS=AppImage pnpm run package:desktop:linux:x64:builder
 deepseek-harness-desktop/
   usr/
     bin/deepseek-harness-desktop          # Electron 可执行文件
-    share/applications/com.deepseek.harness.desktop.desktop  # .desktop 启动项
+    share/applications/com.deepseek.harness.desktop  # .desktop 启动项
     share/icons/hicolor/*/apps/           # 多尺寸图标
   resources/
     app.asar                              # Electron 应用包
@@ -136,27 +136,27 @@ deepseek-harness-desktop/
       pnpm/                               # pnpm CLI
       bin/node                            # Node bin 目录入口
       cli/
-        bin/dsh                           # dsh CLI 启动器（「管理 dsh 命令」的 symlink 目标）
+        bin/dsh                           # dsh CLI 启动器（AppImage 中的命令管理脚本最终执行它）
         command-manager.js                # 命令管理 worker（自包含 bundle）
     icon.png, icon-dark.png, ...          # 运行期图标
 ```
 
 ## 内置 dsh CLI（管理 dsh 命令）
 
-Desktop 打包内含一个由内置引擎驱动的 `dsh` CLI。用户可从托盘菜单「管理 dsh 命令」安装它：在 `/usr/local/bin` 创建一个指向 `runtime/cli/bin/dsh` 启动器的 symlink，终端即可直接运行 `dsh`，无需维护另一个 npm 安装。
+Desktop 打包内含一个由内置引擎驱动的 `dsh` CLI。Linux 上这条入口由上游的命令管理承担：以普通用户启动打包的 AppImage 时，标题栏 Application 菜单（或它的弹出菜单）提供「管理 dsh 命令…」，安装到 `~/.local/bin/dsh`，无需 root 或 PolicyKit 提权。deb 安装包不显示该菜单项。
 
 要点：
 
+- **AppImage 启动链接**：安装时通过 `~/.local/share/deepseek-harness/launch` 这个私有 symlink 引用当前 AppImage，并写入 `~/.local/bin/dsh`。命令脚本用 Bash 与 util-linux（`setsid` 与 `setpriv --pdeathsig`）挂载 AppImage，再执行其中的 `resources/runtime/cli/bin/dsh`。需要 `~/.local/bin` 在 PATH 中；如果链接缺失，重启应用后重试；移动或重命名 AppImage 后，从新位置启动一次即可更新链接。
 - **命令管理 worker**：`runtime/cli/command-manager.js` 是 `command-manager-entry.ts` 打出的**自包含** bundle（`codeSplitting: false`，只依赖 Node 内建模块），因为它是 `prepare-runtime.ts` 复制的单一文件，用打包运行时自带的裸 Node 运行。
-- **提权**：写入 `/usr/local/bin` 需要 root，通过 `pkexec --disable-internal-agent` 提权（PolicyKit 弹窗）；取消映射为 `ECANCELED`，不弹错误对话框。
-- **仅 deb 可靠**：AppImage 挂载点路径每次运行可能不同，symlink 指向其内部路径不可靠；AppImage 用户应使用 deb 安装包。
-- 该功能的决策记录见 [desktop-cli Linux 同步](../../.agents/notes/implemented/feature/2026-09-30-desktop-cli-linux-sync.md)（Linux 适配）及其历史方案 [desktop-cli-linux-sync-plan](../../.agents/notes/archived/feature/2026-09-30-desktop-cli-linux-sync-plan.md)。
+- **桌面入口模板**：electron-builder 按打包后的 `desktopName`（fork 中为 appId）生成 AppImage 根目录的 `.desktop` 模板；`linux-appimage-entry.ts` 读取该唯一模板并以同名文件写入 `$XDG_DATA_HOME/applications/`，同时刷新桌面数据库。
+- 该功能的当前决策见 [0.3.0-rc.3 上游合并记录](../../.agents/notes/implemented/architecture/2026-12-16-merge-0.3.0-rc.3-linux-desktop.md)；fork 早期 `pkexec` 适配的历史记录见 [desktop-cli Linux 同步](../../.agents/notes/implemented/feature/2026-09-30-desktop-cli-linux-sync.md)。
 
 ## 应用 ID
 
 默认 `com.deepseek.harness.desktop`，可通过 `DSH_DESKTOP_APP_ID` secret 覆盖。
 
-`.desktop` 文件名、`StartupWMClass`、窗口 `WM_CLASS` 都使用同一个 appId（去掉 `.desktop` 后缀），确保桌面环境能正确将运行中的窗口归到启动项下。
+`.desktop` 文件名使用 appId（如 `com.deepseek.harness.desktop`）；`StartupWMClass` 与窗口 `WM_CLASS` 使用去掉 `.desktop` 后缀的 appId（如 `com.deepseek.harness`），确保桌面环境能正确将运行中的窗口归到启动项下。
 
 ## 本地构建依赖
 
