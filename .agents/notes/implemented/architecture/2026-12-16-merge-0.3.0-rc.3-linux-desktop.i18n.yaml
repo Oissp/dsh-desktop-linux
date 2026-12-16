@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-16-merge-0.3.0-rc.3-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-16-merge-0.3.0-rc.3-linux-desktop.md
+/agent-note-0-3-0-rc-3-upstream-sync-upstream-ships-its-own-linux-desktop-and-supersedes-the-fork-s-linux-shelves:
+  en: 53a950e6ec37002c
+  zh: 7fe78316d9ff6956
+/agent-note-0-3-0-rc-3-upstream-sync-upstream-ships-its-own-linux-desktop-and-supersedes-the-fork-s-linux-shelves/problem:
+  en: c0bbf59fc7a9107a
+  zh: 4ff890f9d0d760a3
+/agent-note-0-3-0-rc-3-upstream-sync-upstream-ships-its-own-linux-desktop-and-supersedes-the-fork-s-linux-shelves/decision:
+  en: d12633493747bb8d
+  zh: 88f268078bb3d71b
+/agent-note-0-3-0-rc-3-upstream-sync-upstream-ships-its-own-linux-desktop-and-supersedes-the-fork-s-linux-shelves/alternatives-considered:
+  en: 4e042e3c4a267b12
+  zh: fd82a18934fa77c7
+/agent-note-0-3-0-rc-3-upstream-sync-upstream-ships-its-own-linux-desktop-and-supersedes-the-fork-s-linux-shelves/consequences:
+  en: a7903f3f46ae226d
+  zh: c22ae529f1934f60
+/agent-note-0-3-0-rc-3-upstream-sync-upstream-ships-its-own-linux-desktop-and-supersedes-the-fork-s-linux-shelves/testing:
+  en: 50ec7677bd0b43f2
+  zh: 351ebc492d977ad4
