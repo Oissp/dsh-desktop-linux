@@ -31,6 +31,8 @@ describe('desktop package target', () => {
     // desktopName 让它们取到同一个身份，.desktop 文件名也才会跟着它。
     expect(config.extraMetadata.desktopName).toBe(config.appId)
     expect(config.linux.syncDesktopName).toBe(true)
+    // AppImage 桌面入口是 dsh:// 登录回调的处理者；缺 protocols 时模板没有 MimeType。
+    expect(config.protocols).toEqual([{ name: 'DeepSeek Harness', schemes: ['dsh'] }])
   })
 
   it('pins the static AppImage toolset and unpacks the Landlock launcher', async () => {

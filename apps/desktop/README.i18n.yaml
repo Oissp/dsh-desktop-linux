@@ -15,14 +15,14 @@
   en: 127ea90553cb6af7
   zh: 7b1c5aec8558c684
 /deepseek-harness-desktop/application-overview:
-  en: 9cb42315ef8c0688
-  zh: 9093fe88648c69c6
+  en: dc7fbb594d781d1d
+  zh: 92eb4729c885060d
 /deepseek-harness-desktop/terminal-command:
-  en: 988bf8bb84cf7c9a
-  zh: 28cefc949c7f52ce
+  en: 943c67fe4d2d842f
+  zh: 2617294e74e74b31
 /deepseek-harness-desktop/closing-the-window-and-quitting:
-  en: bb35a022c37955c9
-  zh: ab2ef22d398d83a0
+  en: c079a3fdd5328c6b
+  zh: 2552371863b8e2b4
 /deepseek-harness-desktop/key-technical-decisions:
   en: c4352414bfb711ae
   zh: 7ecdc0cf2a308505
@@ -33,8 +33,8 @@
   en: 372297005b57a08b
   zh: 074a635ac17e4362
 /deepseek-harness-desktop/installation-ownership:
-  en: 1f1a8760d1410388
-  zh: 6d4a5c9503f91898
+  en: 3f519cf8970aac65
+  zh: d4a529f7448f2d54
 /deepseek-harness-desktop/installation-ownership/runtime-and-plugin-activation:
   en: dbf798f33f42d263
   zh: 97d728554b256f5c
@@ -57,11 +57,11 @@
   en: 2b615277ea6de014
   zh: a1d9ffbba2e796c1
 /deepseek-harness-desktop/updates:
-  en: 8405dc95585a8ef2
-  zh: 19e85d211badb377
+  en: 9169959fdec90c4a
+  zh: 59537e00e94b129a
 /deepseek-harness-desktop/updates/local-desktop-settings:
-  en: d4ff68a5553b56fd
-  zh: a44089294f3c5eaf
+  en: 52f765d8f4422ac9
+  zh: 33f307022fda4c8d
 /deepseek-harness-desktop/updates/mandatory-update-policy:
   en: 6aa60c616822f03a
   zh: 5050f169b0e1940e

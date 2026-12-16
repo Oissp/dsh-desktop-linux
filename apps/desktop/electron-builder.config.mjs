@@ -24,6 +24,7 @@ export function createElectronBuilderConfig(
   const linuxFormats = resolveDesktopLinuxFormats(env)
   return {
     appId,
+    protocols: [{ name: 'DeepSeek Harness', schemes: ['dsh'] }],
     productName: 'DeepSeek Harness',
     // Linux 靠 .desktop 的 StartupWMClass 匹配窗口的 WM_CLASS/app_id，而两边的回退值不一致：
     // electron-builder 回退到 productName，Electron 回退到 app 名的小写 slug。把 desktopName

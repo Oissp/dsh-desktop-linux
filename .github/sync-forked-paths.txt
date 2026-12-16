@@ -15,18 +15,14 @@ apps/desktop/electron-builder.config.mjs # Linux-only 工厂：无 mac/win 块�
 apps/desktop/electron-builder.config.d.mts # 镜像 .mjs 的 Linux-only 接口类型
 
 # ── 主进程 Shell ──
-# fork 的 main.ts 新增了 Linux 托盘、外观图标切换、打包时隐藏菜单栏；
-# desktop-cli 集成已同步（commandManager + 托盘菜单项 + idle()），菜单项只在托盘菜单显示。
-apps/desktop/src/main.ts # Linux 托盘 + 外观图标 + Menu.setApplicationMenu(null) + desktop-cli 托盘集成
-# 应用菜单不显示 desktop-cli 的“管理 dsh 命令…”项——fork 把它留在 Linux 托盘菜单里，
-# 因此主进程菜单测试与 macOS 菜单快照都不含该项（上游在同位置显示它）。
-apps/desktop/tests/main-startup.spec.ts # 菜单用例：无 cliCommand 项，保留上游的开发者工具项
-apps/desktop/tests/expected/application-menu-en-US.json # 同上
-apps/desktop/tests/expected/application-menu-zh-CN.json # 同上
-
-# ── 本地化 ──
-# fork 恢复了 cliCommand* 消息（desktop-cli 已同步），并新增了 showWindow/quitMenu（Linux 托盘）。
-apps/desktop/src/locale.ts # 恢复 cliCommand*；新增 showWindow/quitMenu
+# 0.3.0-rc.3 起上游自带 Linux 托盘、标题栏、AppImage 注册与 desktop-cli 命令管理（含应用菜单项），
+# fork 原先的 Linux 托盘、隐藏菜单栏与 pkexec 命令管理已随合并退役；fork 在此之上保留：
+#   - 外观设置驱动的 Linux 窗口/托盘图标（DesktopAppearanceController + linuxWindowIconPath/linuxTrayIconPath）
+#   - 引擎 locale.preference 驱动的 DesktopLocaleController（打包 Linux 菜单/托盘跟随设置）
+#   - policy/update 对话框的显示期 locale getter（见下方对应条目）
+apps/desktop/src/main.ts # 外观图标 + DesktopLocaleController + 显示期 locale getter；沿用上游 Linux 托盘/菜单/命令管理
+apps/desktop/src/tray.ts # 新增 setIcon，供外观切换托盘图标
+apps/desktop/tests/main-startup.spec.ts # 外观监听器用例随控制器调整；追加 shell 协议与托盘语言用例
 
 # ── 更新协调器 ──
 # fork 不设置 updater.channel，让版本号 prerelease 标签自决频道，回落到 latest-linux.yml。
@@ -45,13 +41,9 @@ packages/client/ui-settings-general/tests/apply.client.spec.ts # 单一 feed 下
 # 使用 fork 自己的 preparePrimaryRuntime 导入路径（而非上游的 prepare-primary-runtime.ts）。
 apps/desktop/scripts/prepare-runtime.ts # 恢复 CLI 准备步骤；导入 fork 的 primary-runtime/prepare.ts
 
-# ── desktop-cli 命令管理（已同步，有 Linux 适配） ──
-# fork 从上游恢复了跨平台文件，并添加了 Linux 适配：
-# command-management.ts: pkexec 提权 + inspect() 在 Linux 上也调用 shellCommand()
-# command-manager-entry.ts: darwin||linux 合并分支（共享 symlink 逻辑）
-# prepare-cli.ts 已由上游采用 Linux 平台参数，条目在 0.3.0-alpha.1 合并时移除。
-apps/desktop/src/command-management.ts # pkexec 提权；inspect() 扩展到 Linux
-apps/desktop/src/command-manager-entry.ts # darwin||linux 合并分支
+# ── desktop-cli 命令管理 ──
+# 0.3.0-rc.3 起上游自带 Linux AppImage 命令管理（linux-command.ts、改进后的 inspect），
+# fork 的 pkexec/usr/local/bin Linux 适配随合并退役；仍保留的 fork 侧条目如下：
 apps/desktop/tsdown.config.ts # 恢复 command-manager-entry.js 入口
 apps/desktop/cli/dsh # Linux 启动器（fork 新增，改二进制名）
 apps/desktop-host/src/cli.ts # Windows 分支用变量路径动态导入 windows-cli-signals.ts（该文件非 Windows 被裁剪，静态导入报 TS2307）
@@ -138,11 +130,15 @@ apps/desktop/src/project-manager.ts # 从 pnpm-workspace.yaml 读取 patchedDepe
 apps/desktop/src/preload-theme.ts # 只有 macOS 转发 nativeTheme；Linux 由 DesktopAppearanceController 接管
 apps/desktop/src/update-attention.ts # 构造函数只接受 locale getter，通知显示期求值
 apps/desktop/tests/command-installation.spec.ts # 只在 Linux 运行；移除 macOS linkat helper 的准备步骤
-apps/desktop/tests/command-manager-flow.spec.ts # pkexec 提权/取消路径的 mock 与断言
 apps/desktop/tests/core-package-set.spec.ts # patchedDependencies 版本 pin 的运行时 workspace 用例
 apps/desktop/tests/desktop-build-paths.spec.ts # 只覆盖 linux-x64 的目标目录布局
 apps/desktop/tests/development-project.spec.ts # 目标改为 linux-x64，断言 linux/x64 描述符
 apps/desktop/tests/package-target.spec.ts # builder-only 的运行时闭包与 shell import 断言
+# 0.3.0-rc.3 后：fork 的 AppImage 桌面模板名来自打包的 desktopName（appId），
+# 与上游硬编码的 deepseek-harness.desktop 不同；注册时发现打包模板并按它的名字写入
+# 托管入口。注册用例覆盖按模板名发现与缺失模板拒绝。
+apps/desktop/src/linux-appimage-entry.ts # 按打包 desktopName 发现桌面模板；优先上游 deepseek-harness.desktop
+apps/desktop/tests/linux-appimage-entry.spec.ts # 追加 AppImage 模板名与缺失模板拒绝用例
 apps/desktop/tests/preload-theme.client.spec.ts # Linux/Windows 不发送 nativeThemeSet，只有 macOS 发送
 apps/desktop/tests/update-attention.spec.ts # 跟随 locale getter 构造函数
 apps/web/vite.config.ts # 桌面 Web 构建的 chunkSizeWarningLimit=800

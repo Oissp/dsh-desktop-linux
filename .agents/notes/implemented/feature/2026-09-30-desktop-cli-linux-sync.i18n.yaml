@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-09-30-desktop-cli-linux-sync.md
 /agent-note-desktop-cli-linux-sync:
-  en: 7736009732251f18
-  zh: aa678e97e3f09733
+  en: 1bd4f52d073c350b
+  zh: c82827c4519c9f4d
 /agent-note-desktop-cli-linux-sync/problem:
   en: 53035d8ac08e5e6b
   zh: 860c68f2e3e37f2e

@@ -1,6 +1,7 @@
 /** Electron-builder fields asserted by the Desktop release tests. */
 export interface DesktopElectronBuilderConfig {
   readonly appId: string
+  readonly protocols: readonly [{ readonly name: 'DeepSeek Harness', readonly schemes: readonly ['dsh'] }]
   readonly directories: {
     readonly output: string
   }
