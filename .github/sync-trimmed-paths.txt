@@ -670,3 +670,11 @@ apps/desktop/tests/windows-update-cua-helper.md
 # 一并裁剪。Windows helper 的产物校验（verify-windows.ts）不依赖签名模块，仍然保留。
 scripts/cua-helper/sign-windows.ts
 scripts/cua-helper/sign-windows.spec.ts
+
+# ── 0.3.0-rc.4 合并新增裁剪：Linux 发布管线配置模板 ──
+# 上游为 Linux AppImage 生产/测试通道新增 publishing 配置模板，字段是 COS bucket、EdgeOne zone、
+# 凭据文件与 release-tagger GitHub App 私钥路径，只被已裁剪的 desktop-publish-config.ts 与
+# desktop-publish-templates.spec.ts 读取；fork 由 package-deb.yml 经 gh release 发布，不走这套
+# 上游发布管线，与已裁剪的 macos/windows 模板同类。
+apps/desktop/config/publishing/linux/production.json.example
+apps/desktop/config/publishing/linux/test.json.example
