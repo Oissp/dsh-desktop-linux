@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-17-merge-0.3.0-rc.4-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-17-merge-0.3.0-rc.4-linux-desktop.md
+/agent-note-0-3-0-rc-4-upstream-sync-upstream-removes-the-workflow-and-ralph-tools-and-adds-linux-release-channel-publishing:
+  en: 3b2b6e5150697f97
+  zh: 85537a79c297d1a7
+/agent-note-0-3-0-rc-4-upstream-sync-upstream-removes-the-workflow-and-ralph-tools-and-adds-linux-release-channel-publishing/problem:
+  en: b5815c9ece9eab26
+  zh: 5266ded487a4c200
+/agent-note-0-3-0-rc-4-upstream-sync-upstream-removes-the-workflow-and-ralph-tools-and-adds-linux-release-channel-publishing/decision:
+  en: 217d9a5e329e05a8
+  zh: d062d870b5872eb6
+/agent-note-0-3-0-rc-4-upstream-sync-upstream-removes-the-workflow-and-ralph-tools-and-adds-linux-release-channel-publishing/alternatives-considered:
+  en: 605108c88f37eddc
+  zh: fa62efb347ffd467
+/agent-note-0-3-0-rc-4-upstream-sync-upstream-removes-the-workflow-and-ralph-tools-and-adds-linux-release-channel-publishing/consequences:
+  en: 919fcc6303bfc587
+  zh: d0169673eb136aeb
+/agent-note-0-3-0-rc-4-upstream-sync-upstream-removes-the-workflow-and-ralph-tools-and-adds-linux-release-channel-publishing/testing:
+  en: cbc3d4dcc2bcccb6
+  zh: 8f96fcf4c5c47b30
