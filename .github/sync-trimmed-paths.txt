@@ -171,7 +171,6 @@ apps/desktop/installer/uninstall.nsh
 apps/desktop/scripts/desktop-build-commit.d.mts
 apps/desktop/scripts/desktop-build-commit.mjs
 apps/desktop/scripts/desktop-build-version-discovery.ts
-apps/desktop/scripts/desktop-release-tag.ts
 apps/desktop/scripts/desktop-toolchain-preflight.ts
 apps/desktop/scripts/flock-entry.ts
 apps/desktop/scripts/jit-entitlements.plist
@@ -210,7 +209,6 @@ apps/desktop/scripts/windows-timestamp.mjs
 # 对应测试与 fixtures
 apps/desktop/tests/desktop-build-commit.spec.ts
 apps/desktop/tests/desktop-build-version-discovery.spec.ts
-apps/desktop/tests/desktop-release-tag.spec.ts
 apps/desktop/tests/flock-entry.spec.ts
 apps/desktop/tests/expected/test-release-upload-mac-arm64.json
 apps/desktop/tests/expected/test-release-upload-mac-x64.json
@@ -302,21 +300,17 @@ apps/desktop/tests/runtime-preparation.spec.ts
 apps/desktop/scripts/desktop-ci-version.d.mts
 apps/desktop/scripts/desktop-ci-version.mjs
 apps/desktop/scripts/desktop-publication-summary.ts
-apps/desktop/scripts/desktop-publish-tag.ts
 apps/desktop/scripts/desktop-rollback.ts
 apps/desktop/scripts/publish-desktop-ci.ts
-apps/desktop/scripts/read-desktop-app-key.mjs
 apps/desktop/scripts/retain-desktop-ci.ts
 apps/desktop/scripts/rollback-desktop-channel.ts
 apps/desktop/scripts/verify-retained-desktop.ts
 apps/desktop/tests/desktop-publication-preflight.spec.ts
 apps/desktop/tests/desktop-publication-summary.spec.ts
-apps/desktop/tests/desktop-publish-tag.spec.ts
 apps/desktop/tests/desktop-rollback.spec.ts
 apps/desktop/tests/expected/publication-mac-arm64.md
 apps/desktop/tests/expected/publication-production.md
 apps/desktop/tests/expected/publication-win-x64.md
-apps/desktop/tests/read-desktop-app-key.spec.ts
 apps/desktop/tests/retain-desktop-ci.spec.ts
 apps/desktop/tests/shell-file-selection.spec.ts
 
@@ -678,3 +672,15 @@ scripts/cua-helper/sign-windows.spec.ts
 # 上游发布管线，与已裁剪的 macos/windows 模板同类。
 apps/desktop/config/publishing/linux/production.json.example
 apps/desktop/config/publishing/linux/test.json.example
+
+# ── 0.4.0-alpha.1 合并新增裁剪：上游 CI standby 与 PR review workbench workflow ──
+# ci-standby.yml 定时检查上游自托管 runner 池（[self-hosted, linux, x64, vm-backup] 与
+# [self-hosted, dsh-win-ci, windows]），只对 refs/heads/master 生效；fork 没有这些 runner，
+# 默认分支也是 main，和其余上游 workflow 一样整条裁剪。review-workbench.yml 在每次 PR 事件上
+# 运行，依赖 fork 不存在的 deepseek-harness/deepseek-harness-check 私仓 App token
+# （DSH_APPROVAL_APP_CLIENT_ID / DSH_APPROVAL_APP_PRIVATE_KEY）与上游仓库中的 pilot PR #10803
+# 查祖先关系，在 fork 上 select 作业必然失败；其生成器 scripts/review-workbench 与本地
+# `pnpm review` 命令保留，只有 workflow 与钉住 workflow 的测试随之一并裁剪。
+.github/workflows/ci-standby.yml
+.github/workflows/review-workbench.yml
+scripts/review-workbench/tests/workflow.spec.ts
