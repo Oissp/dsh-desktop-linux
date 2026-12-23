@@ -54,6 +54,18 @@ describe('mandatory update policy', () => {
     request.mockResolvedValueOnce(Response.json({ error: { code: 'UNAUTHENTICATED' } }, { status: 401 }))
     expect(await policy.check('launch')).toMatchObject({ error: 'unavailable' })
   })
+  it('identifies native Windows ARM64 clients and keeps Linux ARM64 unsupported', async () => {
+    const request = vi.fn<typeof fetch>().mockResolvedValue(Response.json(clear))
+    const config = resolveDesktopPolicyConfig({ ...deployment, authentication: 'anonymous' })!
+    const arm = { ...identity, arch: 'arm64' as const }
+    const policy = new DesktopMandatoryUpdatePolicy(config, arm, () => {}, request, () => client)
+    instances.push(policy)
+    await policy.check('launch')
+    expect(request.mock.calls[0]?.[1]?.headers).toMatchObject({ 'x-client-platform': 'desktop-win', 'x-client-arch': 'arm64' })
+    expect(() => new DesktopMandatoryUpdatePolicy(config, { ...arm, platform: 'linux' }, () => {}, request, () => client))
+      .toThrow(/invalid installed client identity/u)
+  })
+
   it('sends an anonymous independent request with installed release headers and fixed Nightly', async () => {
     const { policy, request } = fixture()
     await expect(policy.check('launch')).resolves.toEqual({ blocking: false, checking: false })
@@ -228,12 +240,12 @@ describe('installed client identity validation', () => {
     new DesktopMandatoryUpdatePolicy(config, { ...identity, ...change }, () => {}, undefined,
       () => ({ ...client, ...clientChange }))
 
-  it('rejects an identity it cannot report while keeping the shipped macOS arm64 client', () => {
-    expect(() => build({ arch: 'arm64' })).toThrow('invalid installed client identity')
+  it('rejects an identity it cannot report while keeping the shipped Linux x64 client', () => {
+    expect(() => build({ platform: 'linux', arch: 'arm64' })).toThrow('invalid installed client identity')
     expect(() => build({}, { version: 'not-a-version' })).toThrow('invalid installed client identity')
     expect(() => build({ bundledDshVersion: '' })).toThrow('invalid installed client identity')
-    const macArm64 = build({ platform: 'darwin', arch: 'arm64' })
-    instances.push(macArm64)
-    expect(macArm64.state).toEqual({ blocking: false, checking: false })
+    const linuxX64 = build({ platform: 'linux' })
+    instances.push(linuxX64)
+    expect(linuxX64.state).toEqual({ blocking: false, checking: false })
   })
 })

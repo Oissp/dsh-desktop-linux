@@ -185,7 +185,7 @@ macOS 上自定义菜单保留 Electron 的标准 Window 菜单及应用隐藏�
 
 [Web 插件 UI](../../packages/client/ui-plugin-manager/README.zh.md)负责管理界面。Desktop profile 初始化和恢复保留已安装插件文件。
 
-Desktop 的致命故障通过原生恢复对话框提供退出、重启、禁用第三方插件并备份 profile patch 后重启，以及获取诊断报告。触发范围、报告位置与内容、近期操作记录和退出限制见[故障恢复与诊断](docs/diagnostics/README.zh.md)。
+Desktop 的致命故障通过原生恢复对话框提供退出、重启、禁用第三方插件并备份 profile patch 后重启，以及获取诊断报告。凭据文档被拒绝导致的启动失败则提供重置并重启、显示凭据文件、获取诊断报告和退出，不提供重启和插件操作。触发范围、报告位置与内容、近期操作记录和退出限制见[故障恢复与诊断](docs/diagnostics/README.zh.md)。
 
 ### Host 环境
 
@@ -284,7 +284,7 @@ macOS 在安装准备阶段等待产品主窗口退出全屏，再显示重启�
 
 `DSH_DESKTOP_UPDATE_CHECK_INTERVAL_MS` 配置常规基础间隔，`DSH_DESKTOP_UPDATE_CHECK_MAX_BACKOFF_MS` 配置上限；两者均接受 1000 至 2147483647 的整数毫秒数，且上限不能小于间隔。省略上限时取一小时与间隔中的较大值。`DSH_DESKTOP_UPDATE_CHECK_JITTER` 配置 0 至 1 的抖动比例，默认 `0.2`；最终延迟至少一秒，且不超过上限。这些配置不改变强更策略轮询，也不授权下载重试。
 
-左下角账户行显示本地化的更新可用状态、加载图标与下载百分比、验证、就绪状态，或带可访问提示的持久红色重试操作。嵌入 Web 界面的文案跟随应用内当前语言；原生弹窗使用 Desktop 壳语言。侧栏收起时，顶部展开按钮显示圆点。连接状态优先展示。选择可用版本即开始下载。点击下载百分比会打开与“检查更新”相同的状态提示，说明更新正在后台下载，可以继续使用应用。准备成功后自动打开壳拥有的重启确认；关闭后保留就绪状态，不重复弹窗。选择就绪入口可再次打开确认。运行中的 agent、排队输入，以及运行中或停止中的后台任务都会在该确认中触发中断警告。仅有 API 请求不会触发警告。用户批准后，Host 锁定新请求，等待已接收的请求结束，再检查任务，包括已接收写操作创建的工作。等待超过控制请求截止时间时，拒绝安装并解除准入锁。任务状态未知、未获中断授权的新任务，或未成功完成正常收尾，都会阻止安装。Host 确认收尾完成后立即退出，插件遗留的打开句柄不会占用正常收尾期限。常规退出先按"关闭窗口与退出"一节所述询问可中断的工作，再在停止 Host 前隐藏产品窗口，在收尾期间忽略新的聚焦请求，且从不安装更新。下次启动通过已有的启动与恢复流程校准版本绑定的运行时。
+左下角账户行显示本地化的更新可用状态、加载图标与下载百分比、验证、就绪状态，或带可访问提示的持久红色重试操作。嵌入 Web 界面的文案跟随应用内当前语言；原生弹窗使用 Desktop 壳语言。侧栏收起时，顶部展开按钮显示圆点。连接状态优先展示。选择可用版本即开始下载。点击下载百分比会打开与“检查更新”相同的状态提示，说明更新正在后台下载，可以继续使用应用。准备成功后自动打开壳拥有的重启确认；关闭后保留就绪状态，不重复弹窗。选择就绪入口可再次打开确认。有运行中的 agent 或排队输入时，确认框提示会话将中断，即使同时有后台任务也以会话提示为准。仅有运行中或停止中的后台任务时，提示更新将停止后台任务。仅有 API 请求不会触发警告。用户批准后，Host 阻止新 API 请求。若仍有请求在处理，最多等待 2 秒，全部完成后立即继续。若无请求则等待 500 毫秒。重启会中断未完成的操作和确认期间新启动的任务，不再询问。任务状态未知或 Host 未能正常退出时不安装。Host 确认收尾完成后立即退出，插件遗留的打开句柄不会占用正常收尾期限。常规退出先按"关闭窗口与退出"一节所述询问可中断的工作，再在停止 Host 前隐藏产品窗口，在收尾期间忽略新的聚焦请求，且从不安装更新。下次启动通过已有的启动与恢复流程校准版本绑定的运行时。
 
 若任务收尾失败但已确认 Host 退出，安装会被拒绝，壳会在允许再次确认重启前恢复当前版本的 Host。Host 正常停止后的安装器启动失败使用同一恢复路径。替代 Host 启动并完成认证后，壳重新加载原有应用地址，让 Web 页面获取当前端口、Cookie 和启动注入数据；页面加载失败时打开原生致命故障恢复弹窗。未确认进程退出时，绝不允许启动替代 Host。已下载目标保留以供重试。已知强更策略在恢复过程中继续阻塞；Host 恢复失败打开原生致命故障恢复弹窗。
 
@@ -296,22 +296,23 @@ macOS 在安装准备阶段等待产品主窗口退出全屏，再显示重启�
 
 [壳层配置决策](../../.agents/notes/implemented/architecture/2026-10-08-desktop-shell-configuration.zh.md)说明独立于 Host 的配置归属，以及评估现有设置迁移的标准。
 
-Electron 主进程在启动时读取一次 `app.getPath('userData')/desktop/settings.json`，独立于 Host 和 Cordis 配置。打包应用默认路径为 Windows 的 `%APPDATA%\@deepseek-ai\dsh-desktop\desktop\settings.json` 和 macOS 的 `~/Library/Application Support/@deepseek-ai/dsh-desktop/desktop/settings.json`。Linux 使用 `$XDG_CONFIG_HOME/@deepseek-ai/dsh-desktop/desktop/settings.json`，配置目录默认为 `~/.config`。开发模式使用启动器打印的 `userData` 路径。`DSH_HOME` 不改变此文件的位置。
+Electron 主进程在启动时读取 `app.getPath('userData')/desktop/settings.json`，独立于 Host 和 Cordis 配置。打包应用默认路径为 Windows 的 `%APPDATA%\@deepseek-ai\dsh-desktop\desktop\settings.json` 和 macOS 的 `~/Library/Application Support/@deepseek-ai/dsh-desktop/desktop/settings.json`。Linux 使用 `$XDG_CONFIG_HOME/@deepseek-ai/dsh-desktop/desktop/settings.json`，配置目录默认为 `~/.config`。开发模式使用启动器打印的 `userData` 路径。`DSH_HOME` 不改变此文件的位置。
 
-首次启动（包括升级后首次启动）时，Desktop 会在文件缺失时创建以下内容：
+首次启动（包括升级后首次启动）时，Desktop 会在文件缺失时写入包的默认渠道（以正式版为例）：
 
 ```json
 {
   "version": "1",
   "updates": {
-    "allowTestAuthPopupWindow": false
+    "allowTestAuthPopupWindow": false,
+    "channel": "stable"
   }
 }
 ```
 
-启动初始化会将有效的无版本文件原地迁移至 `"version": "1"`，移除无版本的 `updates.channelUnlocked` 字段并将无版本的 `"nightly"` 渠道重置为 `"stable"`，但绝不覆盖已带版本的文件、损坏的 JSON、无效文档结构、不支持的 `version` 值或无效字段；缺少 `updates` 对象或 `allowTestAuthPopupWindow` 字段时按 `false` 处理。将字段设为 `true` 后完全退出并重启应用，即可允许测试鉴权弹窗。改回 `false` 并重启即可再次禁止。创建、读取或校验失败时使用默认值 `false`，不阻止启动。Desktop 尝试在 Electron 控制台记录包含文件路径的警告；日志不可用也不阻止启动。修正文件并重启后才会应用显式设置。未知字段会保留。安装更新保留此用户数据文件；Windows 卸载按[卸载规则](#windows-uninstall-rules)删除它。
+启动初始化会将有效的无版本文件原地迁移至 `"version": "1"`，移除无版本的 `updates.channelUnlocked` 字段并将无版本的 `"nightly"` 渠道重置为 `"stable"`，但绝不覆盖损坏的 JSON、无效文档结构、不支持的 `version` 值或无效字段；缺少 `updates` 对象或 `allowTestAuthPopupWindow` 字段时按 `false` 处理。将字段设为 `true` 后完全退出并重启应用，即可允许测试鉴权弹窗。改回 `false` 并重启即可再次禁止。创建、读取或校验失败时使用默认值 `false`，不阻止启动。Desktop 尝试在 Electron 控制台记录包含文件路径的警告；日志不可用也不阻止启动。修正文件并重启后才会应用显式设置。未知字段会保留。安装更新保留此用户数据文件；Windows 卸载按[卸载规则](#windows-uninstall-rules)删除它。
 
-在写入 `"version": "1"` 且 `updates.channelUnlocked: true` 之前，除非存在需恢复的配置错误，否则**更新渠道**保持隐藏，且运行时有效更新渠道固定为 `stable`（`x-client-channel-source: default`），不受包内 `dshDesktopUpdateChannel` 或未解锁字段影响。本 fork 只发布一个 Linux feed，因此 preload 将渠道选择标记为不可用：连续点击五次**当前版本**仍会通过 IPC 写入 `"version": "1"`、`updates.channel: "nightly"` 与 `updates.channelUnlocked: true`，保留已存储的值和恢复提示，但因为无法改变 feed，**更新渠道**选择器与解锁弹窗都不出现。发布者独立于版本后缀和包内渠道标记为各目标渠道选择版本；正式版渠道也可以提供 alpha 或 RC 版本。外部编辑和删除仅在下次启动读取，不运行文件监听器；鉴权弹窗设置仍须重启生效；UI 写入保留最新有效文件中的其他字段，外部编辑器不得与 UI 保存并发写入。
+**设置 → 通用设置**中的**更新渠道**无需解锁即可选择**正式版**（`stable`）和**开发版**（`develop`）。未保存渠道时，带有 `dshDesktopUpdateChannel: develop` 标记的包默认使用 `develop`，其他包默认使用 `stable`。启动时仅在有效文件缺少 `updates.channel` 时补写默认值。换包后仍保留已保存的渠道。补写失败只记日志，不打断更新，下次启动重新检查。旧版或未解锁的 `nightly` 设置使用 `stable`。**每日构建**（`nightly`）要求 `"version": "1"` 且 `updates.channelUnlocked: true`。连续点击五次**当前版本**会打开风险弹窗，提示崩溃、功能异常、会话或本地数据不兼容；确认后通过独立 IPC 动作写入版本、`updates.channel: "nightly"` 和解锁资格。公开渠道切换保留既有有效资格，不授予新资格。请求在解锁前保持 `x-client-channel-source: default`，解锁后使用 `explicit`，已解锁用户选择其他渠道时也如此。发布者独立于版本后缀和包内渠道标记选择版本；正式版也可提供 alpha 或 RC 版本。外部编辑和删除仅在下次启动读取，不运行文件监听器；鉴权弹窗设置仍须重启生效；外部编辑器不得与 UI 保存并发写入。 本 fork 只发布一个 Linux feed，因此 preload 将渠道选择标记为不可用：**更新渠道**选择器与五次点击解锁弹窗都不出现，但启动时仍会读取文件中有效的 `updates.channel`；两种值都不改变实际读取的 feed。
 
 本 fork 不显示选择器，修改 `updates.channel` 须在启动前编辑文件；有效值会在启动时读取，并决定策略与更新器使用的渠道，但两种值仍使用同一个 Linux feed。启动配置无效或无法撤销旧更新安装资格会暂停更新操作；没有强更策略阻塞时，主应用仍可使用。启动配置错误会显示持续十秒、可查看详情的非阻塞提示。更新入口独立于下载进度保留暂停原因；打开后可查看恢复指引、配置路径并在系统文件管理器中定位文件。修正文件后，可在错误详情中选择**重新读取配置**或重启；显式重读只应用更新配置，不改写文件。重读按钮至少显示半秒加载指示，期间不接受重复点击；文件仍无效时继续暂停更新。JSON 损坏须先修复文件。已知强更阻塞继续生效；强更页面的配置异常入口可打开同一文件定位和重读对话框。编辑文件不会改变 feed，也不会安装更新；调用 `quitAndInstall()` 交接后，编辑文件不能取消本次安装。
 
@@ -368,7 +369,7 @@ Electron 主进程在启动时读取一次 `app.getPath('userData')/desktop/sett
 
 ## 底层开发覆盖项
 
-未打包的 Electron 进程使用应用目录下的 `.desktop-build/development/project` 作为开发项目。`DSH_DESKTOP_PNPM_ENTRY` 和 `DSH_DESKTOP_DSH_DIR` 是带应用路径默认值的可选覆盖项。每次未打包启动都必须设置 `DSH_DESKTOP_PRIMARY_RUNTIME_DIR`：开发启动器（`dev:desktop`、`start:desktop` 及工作区更新验证运行器）会把它设置为自己已准备目标的 primary-runtime 目录；缺少该变量的启动会以致命启动对话框失败。启动器必须设置它，因为壳无法从 `process.arch` 推导该目录：构建目标将 Windows 固定为 x64，而宿主可能是 arm64。打包应用会忽略这些变量，从 `process.resourcesPath` 解析签名资源，并使用受管 Desktop profile。
+未打包的 Electron 进程使用应用目录下的 `.desktop-build/development/project` 作为开发项目。`DSH_DESKTOP_PNPM_ENTRY` 和 `DSH_DESKTOP_DSH_DIR` 是带应用路径默认值的可选覆盖项。每次未打包启动都必须设置 `DSH_DESKTOP_PRIMARY_RUNTIME_DIR`：开发启动器（`dev:desktop`、`start:desktop` 及工作区更新验证运行器）会把它设置为自己已准备目标的 primary-runtime 目录；缺少该变量的启动会以致命启动对话框失败。Windows 开发构建默认使用 Node 进程架构。显式设置 `DSH_DESKTOP_TARGET_ARCH` 会选择对应的运行时目录。打包应用会忽略这些变量，从 `process.resourcesPath` 解析签名资源，并使用受管 Desktop profile。
 
 <a id="known-limitations"></a>
 
@@ -379,7 +380,7 @@ Electron 主进程在启动时读取一次 `app.getPath('userData')/desktop/sett
 - 发布签名、公证、更新托管和跨上一版本的已安装产物验证需要生产发布环境。
 - 依赖的生命周期脚本遵循 pnpm 的构建权限；Desktop 不提供单独的审批对话框。
 - 桌面壳与 CLI dsh 共享 `$DSH_HOME` 下的会话、设置、凭据、工作区和存储，但可执行包、插件激活和锁文件彼此隔离。
-- 在 Electron win32-arm64 宿主上，未打包启动现在可以成功，但载荷仍为 x64：`packages/skill/tool-workspace-dependencies/src/index.ts` 的架构校验会把载荷记录的架构与宿主 `process.arch` 比较，因此 `load_workspace_dependencies` 工具仍可能拒绝 primary runtime。
+- Windows 的 x64 和 ARM64 安装包各自跟随对应架构的更新源。在 ARM64 设备上，已安装的 x64 应用继续接收 x64 更新。切换架构需要手动安装 ARM64 版本。
 
 仅向应用提供的 `dshOnboarding.hasApiKey()` preload 方法返回欢迎后端当前的 API Key 存在状态布尔值；原生登录与引导共用凭证发现逻辑，且只有受管理的应用主 frame 可以调用。
 

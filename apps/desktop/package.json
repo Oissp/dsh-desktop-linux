@@ -4,7 +4,7 @@
   "description": "Electron desktop shell for a bundled dsh runtime and external plugins",
   "author": "Oissp <19642615+Oissp@users.noreply.github.com>",
   "homepage": "https://github.com/Oissp/dsh-desktop-linux",
-  "version": "0.3.0-rc.4",
+  "version": "0.4.0-alpha.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -78,6 +78,7 @@
     "@deepseek-ai/dsh-util-values": "workspace:*",
     "@deepseek-ai/dsh-client-connection": "workspace:*",
     "@deepseek-ai/dsh-host-authentication-desktop": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*"
+    "@deepseek-ai/dsh-host-webserver": "workspace:*",
+    "@deepseek-ai/dsh-credentials-local": "workspace:*"
   }
 }

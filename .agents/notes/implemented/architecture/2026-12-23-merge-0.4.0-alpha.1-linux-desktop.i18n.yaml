@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-23-merge-0.4.0-alpha.1-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-23-merge-0.4.0-alpha.1-linux-desktop.md
+/agent-note-0-4-0-alpha-1-upstream-sync-auxiliary-models-session-environments-worktree-ui-and-release-vendor-refresh:
+  en: 2fa8d8d402a0c6df
+  zh: 595631a2ab1a657a
+/agent-note-0-4-0-alpha-1-upstream-sync-auxiliary-models-session-environments-worktree-ui-and-release-vendor-refresh/problem:
+  en: 5eb110e08502477f
+  zh: 3bc31a28a74720ff
+/agent-note-0-4-0-alpha-1-upstream-sync-auxiliary-models-session-environments-worktree-ui-and-release-vendor-refresh/decision:
+  en: 8096af845271b948
+  zh: 56f790cf25207a3e
+/agent-note-0-4-0-alpha-1-upstream-sync-auxiliary-models-session-environments-worktree-ui-and-release-vendor-refresh/alternatives-considered:
+  en: 24b594be8c5d998b
+  zh: b58b984c37b19762
+/agent-note-0-4-0-alpha-1-upstream-sync-auxiliary-models-session-environments-worktree-ui-and-release-vendor-refresh/consequences:
+  en: 4c6774b5cb785d65
+  zh: b1c7a0923ee6352d
+/agent-note-0-4-0-alpha-1-upstream-sync-auxiliary-models-session-environments-worktree-ui-and-release-vendor-refresh/testing:
+  en: 7a323e698a24a52c
+  zh: 4789484902665e07
