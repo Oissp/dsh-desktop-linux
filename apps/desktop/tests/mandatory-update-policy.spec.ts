@@ -240,12 +240,12 @@ describe('installed client identity validation', () => {
     new DesktopMandatoryUpdatePolicy(config, { ...identity, ...change }, () => {}, undefined,
       () => ({ ...client, ...clientChange }))
 
-  it('rejects an identity it cannot report while keeping the shipped macOS arm64 client', () => {
-    expect(() => build({ arch: 'arm64' })).toThrow('invalid installed client identity')
+  it('rejects an identity it cannot report while keeping the shipped Linux x64 client', () => {
+    expect(() => build({ platform: 'linux', arch: 'arm64' })).toThrow('invalid installed client identity')
     expect(() => build({}, { version: 'not-a-version' })).toThrow('invalid installed client identity')
     expect(() => build({ bundledDshVersion: '' })).toThrow('invalid installed client identity')
-    const macArm64 = build({ platform: 'darwin', arch: 'arm64' })
-    instances.push(macArm64)
-    expect(macArm64.state).toEqual({ blocking: false, checking: false })
+    const linuxX64 = build({ platform: 'linux' })
+    instances.push(linuxX64)
+    expect(linuxX64.state).toEqual({ blocking: false, checking: false })
   })
 })
