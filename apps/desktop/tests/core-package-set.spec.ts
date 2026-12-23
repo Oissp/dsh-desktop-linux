@@ -74,10 +74,13 @@ describe('desktop core package set', () => {
 
   it('disables the Koffi install script when preparing the runtime', () => {
     const { root, dsh } = packageSetProject()
+    const repo = mkdtempSync(join(tmpdir(), 'dsh-desktop-no-patch-repo-'))
+    roots.push(repo)
+    writeFileSync(join(repo, 'pnpm-workspace.yaml'), 'packages:\n  - .\n')
     createRuntimeProjectMetadata(root, {
       schemaVersion: 1, version: dsh.version, hostProtocolVersion: DESKTOP_HOST_PROTOCOL_VERSION,
       nodeVersion: '24.22.3', pnpmVersion: '11.28.5',
-    })
+    }, repo)
     expect(load(readFileSync(join(root, 'pnpm-workspace.yaml'), 'utf8'))).toHaveProperty('allowBuilds.koffi', false)
   })
 
