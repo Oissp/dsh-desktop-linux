@@ -270,6 +270,10 @@ apps/desktop/tests/expected/latest-installer-uploads.json
 # windows-package-workflow.spec.ts 读取 windows-package.yml 并断言 win-x64 目标路径，
 # fork 不携带该 workflow 且不支持 win-x64 目标，一并裁剪。
 .github/workflows/windows-package.yml
+# 0.4.0-alpha.1 合并新增：上游把 Windows 手动打包拆成 x64 与 ARM64 两个 workflow，
+# ARM64 同样只在专用自托管 Windows runner（dsh-win-package-trial）上运行，fork 仅 Linux，
+# 随 windows-package.yml 一并裁剪。
+.github/workflows/windows-arm64-package.yml
 apps/desktop/scripts/prepare-windows-ci.d.mts
 apps/desktop/scripts/prepare-windows-ci.mjs
 apps/desktop/tests/prepare-windows-ci.spec.ts
