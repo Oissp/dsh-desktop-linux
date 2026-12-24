@@ -688,3 +688,14 @@ apps/desktop/config/publishing/linux/test.json.example
 .github/workflows/ci-standby.yml
 .github/workflows/review-workbench.yml
 scripts/review-workbench/tests/workflow.spec.ts
+
+# ── 0.4.0-alpha.1 后补裁剪：只读取已裁剪上游 workflow 的 spec ──
+# 这些 spec 的全部用例（或在模块加载时）读取 ci.yml、ci-master.yml、ci-python.yml、
+# release-publish.yml、preview-cloudflare.yml 等已裁剪 workflow，运行即 ENOENT 失败。
+# fork 的 CI 由 package-deb.yml、package-deb-test.yml 与 fork-sync-check.yml 覆盖，其约束由
+# 脚本与 workspace 门禁验证；这些 spec 随上游 workflow 一并裁剪，使根级 `pnpm run test`
+# 不再因已裁剪路径长期失败。
+scripts/tests/ci-master-platforms.spec.ts
+scripts/tests/ci-release-selfhosted.spec.ts
+scripts/ci-compatible-selfhosted.spec.ts
+scripts/preview-workflow.spec.ts

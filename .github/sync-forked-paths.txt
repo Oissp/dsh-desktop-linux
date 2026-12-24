@@ -170,7 +170,8 @@ packages/document/office-kit/README.zh.md
 # ── 0.2.2-rc.3 合并补录 ──
 # 上游把 Desktop 发布工具拆成 apps/desktop-publisher workspace，fork 整目录裁剪；下列四份
 # 构建与门禁文件随之只保留 fork 侧（无 publisher 成员/路径）的内容。
-# CI 说明仍描述上游三个 Policy workflow 与 publisher 运行手册，但 fork 不运行这些 workflow。
+# CI 说明由 fork 改写为 package-deb、package-deb-test 与 fork-sync-check 三条自有 workflow
+# 及共享打包缓存、裁剪清单的约束；上游改动此文件时保留 fork 全文，避免引用已裁剪 workflow。
 .github/AGENTS.md
 tsconfig.base.json # 去掉 apps/desktop-publisher 的 paths 别名
 tsconfig.host.json # 去掉 apps/desktop-publisher 的 src/tests 编译输入
@@ -194,11 +195,11 @@ packages/document/office-kit/tests/engine-package.spec.ts # null-as-absent 回�
 packages/document/office-kit/README.md # 补一句 asar null 行为说明（en/zh 配对）；0.2.4 的 poppler 渲染段随后随合并进入
 packages/document/office-kit/README.i18n.yaml # pairing hash 记录
 
-# ── 0.2.3-alpha.4 合并：裁剪 plugin-compat workflow 后的 spec 同步 ──
-# 两个 advisory 插件兼容性 workflow 已整组裁剪（见 sync-trimmed-paths.txt 的对应段落，
-# 上游 action 仓库在 fork 不可见且 runner 标签不存在）。本文件删去钉住它们的用例块，
-# 是一处行为性修改而非裁剪，故登记在此以便下次同步重新应用。
-scripts/ci-workflow.spec.ts # 删除 describe('Plugin compatibility workflows') 用例块
+# ── 上游 workflow 裁剪后的 spec 同步 ──
+# 上游 workflow 已整组裁剪（见 sync-trimmed-paths.txt 的对应段落），钉住它们的用例块全部
+# 删除，只保留读取 fork 仍保留配置文件的检查：scripts/wine-windows-gates.sh、vitest.config.ts、
+# scripts/prepare-ci-bubblewrap.sh、.gitlab-ci.yml、lefthook.yml。登记在此以便下次同步重新应用。
+scripts/ci-workflow.spec.ts # 只保留不读取上游 workflow 的配置检查用例块
 
 # ── 0.3.0-alpha.1 合并：新增门禁基线的 fork 侧剪枝 ──
 # 上游 0.3.0-alpha.1 引入 verify-no-nested-ternary 与 verify-typed-errors 两个清单门禁，
@@ -218,3 +219,8 @@ scripts/typed-errors.baseline.json # 移除被裁剪路径的 typed-error 基线
 # 上游在它自己的工厂里做了同样两件事；fork 需要在 config.mjs 里重新应用。
 # 基线条目已经存在（见上方「打包入口与构建目标」段），本次只补记新增的两处决策。
 
+# ── 0.4.0-alpha.1 后补：混入 workflow 断言的 spec 去掉已裁剪引用 ──
+# 这两个 spec 各有一处用例读取已裁剪的上游 workflow，collect 时因 ENOENT 失败；其余用例
+# 检查 fork 保留的代码，故保留文件并只调整那一处断言，登记在此以便下次同步重新应用。
+scripts/client-build-environment.client.spec.ts # workflow 列表改为遍历现存 .github/workflows 文件
+scripts/cua-helper/payload.spec.ts # 删除断言已裁剪 cua-helper-package-macos / release-publish / release workflow 的用例
