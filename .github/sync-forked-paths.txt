@@ -224,3 +224,12 @@ scripts/typed-errors.baseline.json # 移除被裁剪路径的 typed-error 基线
 # 检查 fork 保留的代码，故保留文件并只调整那一处断言，登记在此以便下次同步重新应用。
 scripts/client-build-environment.client.spec.ts # workflow 列表改为遍历现存 .github/workflows 文件
 scripts/cua-helper/payload.spec.ts # 删除断言已裁剪 cua-helper-package-macos / release-publish / release workflow 的用例
+
+# ── Linux 打包工具链升级：Node 26 / pnpm 12 ──
+# pnpm 12 的 npm_execpath 指向原生二进制；主运行时打包与发布 pack 都需适配。
+native/system/package.json # packageManager 跟随根 pnpm 12 pin
+scripts/primary-runtime/prepare.ts # 解析 pnpm/package.json，并把原生二进制随主运行时打包
+scripts/release/pack.ts # pnpm 12 递归 pack 串行，改为按成员并发调用
+scripts/release/pack.spec.ts # 适配上述 pack 行为与 pnpm 12 的 stdout 生命周期输出
+scripts/release/process.spec.ts # 接受 pnpm 12 原生入口
+scripts/release/process.ts # pnpmCommand 接受原生入口与 pnpm.mjs

@@ -2,11 +2,11 @@
  * Pack one family's public packages into a staging directory; the release command
  * also records their publish order.
  *
- * One `pnpm pack --recursive` does the packing: pnpm schedules the members over its
- * own dependency graph, so the run pays for one process and one workspace scan
- * instead of one of each per package. Only the order pnpm visits members in is
- * pnpm's to choose; the recorded publish order stays the family's own sequence. The
- * output directory is then required to hold exactly the family's member tarballs, and
+ * Each member packs in its own `pnpm pack --recursive --filter` invocation from
+ * the workspace root, up to the requested concurrency, because pnpm 12 packs
+ * recursive members serially while workspace pnpmfile hooks still come from the
+ * root. The recorded publish order stays the family's own sequence. The output
+ * directory is then required to hold exactly the family's member tarballs, and
  * each is validated against the family's payload rules.
  *
  * pnpm selects exactly the family's member directories, so no other workspace package
@@ -72,7 +72,8 @@ function requireBuildProducts(family: ReleaseFamily, root: string, member: Relea
 }
 
 /**
- * Pack every member with one pnpm invocation and validate the result.
+ * Pack every member with its own pnpm invocation and validate the result.
+ * @param root - Repository root.
  * @param family - Release family whose payload checks apply to every tarball.
  * @param members - Exact public members in the recorded publish order.
  * @param destination - Absolute output directory.
@@ -81,17 +82,33 @@ function requireBuildProducts(family: ReleaseFamily, root: string, member: Relea
  * @throws When a member has no tarball, or its tarball fails the family's payload rules.
  */
 async function packMembers(
-  family: ReleaseFamily, members: readonly ReleaseMember[], destination: string, concurrency: number,
+  root: string, family: ReleaseFamily, members: readonly ReleaseMember[], destination: string, concurrency: number,
 ): Promise<string[]> {
   if (members.length === 0) return []
-  const invocation = pnpmInvocation([
-    'pack',
-    '--recursive',
-    `--workspace-concurrency=${String(concurrency)}`,
-    ...members.map(member => `--filter=./${member.directory}`),
-    '--pack-destination', destination,
-  ])
-  await runConcurrent(invocation.command, invocation.args)
+  const pending = [...members]
+  let failed = false
+  let failure: { error: unknown } | undefined
+  const worker = async (): Promise<void> => {
+    while (!failed) {
+      const member = pending.shift()
+      if (member === undefined) return
+      const invocation = pnpmInvocation([
+        'pack',
+        '--recursive',
+        `--filter=./${member.directory}`,
+        '--pack-destination', destination,
+      ])
+      try {
+        await runConcurrent(invocation.command, invocation.args, { cwd: root })
+      } catch (error) {
+        failed = true
+        failure = { error }
+        return
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, members.length) }, worker))
+  if (failure !== undefined) throw failure.error
   requirePackedSet(family, members, destination)
   return members.map(member => validatePackedMember(family, member, destination))
 }
@@ -152,7 +169,7 @@ export async function packFamilyMembers(
   requireBuildProducts(family, root, stagedDocsMember(family, members))
   rmSync(destination, { recursive: true, force: true })
   mkdirSync(destination, { recursive: true })
-  return packMembers(family, members, destination, concurrency)
+  return packMembers(root, family, members, destination, concurrency)
 }
 
 /** Pack the family named by `--family` into `--out`. */

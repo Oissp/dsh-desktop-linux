@@ -63,7 +63,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           # 根 engines 要求 ^24.22.3 || >=26.13.1；corepack 也不再随 Node 25 提供。
-          node-version: 24
+          node-version: 26
           package-manager-cache: false
 
       # 版本取自根 package.json 的 packageManager 字段，避免与 corepack 的 prepare 版本脱节。

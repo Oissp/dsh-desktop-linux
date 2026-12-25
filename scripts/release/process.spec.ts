@@ -29,10 +29,11 @@ async function packedTarball(name: string, version: string): Promise<string> {
 }
 
 describe('release process helpers', () => {
-  it('runs pnpm through a JavaScript entry, which spawnSync can start on Windows', () => {
+  it('runs pnpm through a lifecycle entry that spawnSync can start on Windows', () => {
     const [command, ...args] = pnpmCommand()
-    expect(command === 'pnpm' || /node(?:\.exe)?$/iu.test(command)).toBe(true)
-    if (command !== 'pnpm') expect(args[0]).toMatch(/pnpm/u)
+    const nodeEntry = /node(?:\.exe)?$/iu.test(command)
+    expect(command === 'pnpm' || nodeEntry || /[\\/]pnpm(?:\.exe)?$/iu.test(command)).toBe(true)
+    if (nodeEntry) expect(args[0]).toMatch(/pnpm/u)
     expect(capture(command, [...args, '--version'])).toMatch(/^\d+\.\d+\.\d+/u)
   })
 })

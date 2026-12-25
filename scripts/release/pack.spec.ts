@@ -16,7 +16,13 @@ import { packedIdentity, PUBLISH_ORDER_FILE, readPublishOrder } from './tarball.
 const require = createRequire(import.meta.url)
 const packScript = resolve(import.meta.dirname, 'pack.ts')
 const tsxHook = pathToFileURL(require.resolve('tsx/esm')).href
-const pnpmEntry = join(dirname(require.resolve('pnpm')), 'bin/pnpm.cjs')
+const pnpmEntry = (() => {
+  const entry = ['bin/pnpm.mjs', 'bin/pnpm.cjs']
+    .map(name => join(dirname(require.resolve('pnpm/package.json')), name))
+    .find(existsSync)
+  if (entry === undefined) throw new Error('release pack fixture: pnpm has no JavaScript entry')
+  return entry
+})()
 const roots: string[] = []
 const commit = 'abcdef0'
 
@@ -109,6 +115,7 @@ async function runPack(root: string, args: string[] = []) {
     return {
       status: result.exitCode,
       stderr: result.output.filter(chunk => chunk.stream === 'stderr').map(chunk => chunk.text).join(''),
+      stdout: result.output.filter(chunk => chunk.stream === 'stdout').map(chunk => chunk.text).join(''),
     }
   } finally {
     clearTimeout(timer)
@@ -381,7 +388,7 @@ describe('release pack CLI', () => {
     const result = await runPack(root, ['--concurrency', '8'])
 
     expect(result.status).not.toBe(0)
-    expect(result.stderr).toContain('pack fixture failure')
+    expect(result.stdout + result.stderr).toContain('pack fixture failure')
     expect(existsSync(join(root, 'packed', PUBLISH_ORDER_FILE))).toBe(false)
   })
 

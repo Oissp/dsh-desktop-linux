@@ -2,11 +2,12 @@
 
 import { execFileSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
-import { cpSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { cp } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import extractZip from 'extract-zip'
 import { x as extractTar } from 'tar'
@@ -126,7 +127,7 @@ export function primaryRuntimePayloadDigest(
   // Identity preserves key order within the selected target, wheel records and distribution map, plus wheel-entry order.
   // Bump format when extraction or assembly changes payload bytes without changing locked inputs.
   return createHash('sha256').update(JSON.stringify({
-    format: 8, target, pythonVersion, pythonRelease, nodeVersion: pnpmVersion === undefined ? undefined : nodeVersion,
+    format: 9, target, pythonVersion, pythonRelease, nodeVersion: pnpmVersion === undefined ? undefined : nodeVersion,
     artifact: runtimeLock.targets[target], wheels, pythonPackages, pnpm: pnpmVersion,
   })).digest('hex')
 }
@@ -170,6 +171,33 @@ export function prunePnpmForeignNativePackages(pnpm: string, platform: NodeJS.Pl
     }
     if (!admitted) rmSync(directory, { recursive: true })
   }
+}
+
+/**
+ * Place the installed pnpm native binary where pnpm's JavaScript entry looks
+ * for it, so a copied runtime runs offline under Node without its optional
+ * package sibling. pnpm 12 ships this binary; pnpm 11 has no such helper.
+ * @param pnpm - Unpacked pnpm package directory.
+ * @param destination - Copied pnpm directory in the payload.
+ * @param platform - Target Node.js platform.
+ * @param arch - Target Node.js architecture.
+ */
+async function bundlePnpmNativeBinary(
+  pnpm: string, destination: string, platform: NodeJS.Platform, arch: NodeJS.Architecture,
+): Promise<void> {
+  if (platform !== process.platform || arch !== process.arch) {
+    throw new Error(`primary runtime: pnpm ${platform}-${arch} native binary cannot be read on ${process.platform}-${process.arch}; prepare this target on the target host`)
+  }
+  const helper = join(pnpm, 'native-binary.mjs')
+  if (!existsSync(helper)) return
+  const { resolveInstalledBinary } = await import(pathToFileURL(helper).href) as {
+    readonly resolveInstalledBinary: () => string | null
+  }
+  const binary = resolveInstalledBinary()
+  if (binary === null) throw new Error(`primary runtime: installed pnpm has no native binary for ${platform}-${arch}; enable its optional dependencies`)
+  const target = join(destination, platform === 'win32' ? 'pnpm-native.exe' : 'pnpm-native')
+  await cp(binary, target, { dereference: true })
+  if (platform !== 'win32') chmodSync(target, 0o755)
 }
 
 /** A locked interpreter and wheel target. */
@@ -221,9 +249,10 @@ export async function preparePrimaryRuntime(options: PreparePrimaryRuntimeOption
         pnpmVersion = options.pnpmArchive.version
         await downloadRuntimeNpmPackage(options.pnpmArchive, join(dependencies, 'pnpm'), paths.downloads)
       } else {
-        const pnpmManifest = createRequire(import.meta.url).resolve('pnpm')
+        const pnpmManifest = createRequire(import.meta.url).resolve('pnpm/package.json')
         pnpmVersion = (JSON.parse(readFileSync(pnpmManifest, 'utf8')) as { version: string }).version
         await cp(dirname(pnpmManifest), join(dependencies, 'pnpm'), { recursive: true, dereference: true })
+        await bundlePnpmNativeBinary(dirname(pnpmManifest), join(dependencies, 'pnpm'), platform, arch)
       }
       prunePnpmForeignNativePackages(join(dependencies, 'pnpm'), platform, arch)
     }
