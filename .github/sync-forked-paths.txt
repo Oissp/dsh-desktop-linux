@@ -224,3 +224,19 @@ scripts/typed-errors.baseline.json # 移除被裁剪路径的 typed-error 基线
 # 检查 fork 保留的代码，故保留文件并只调整那一处断言，登记在此以便下次同步重新应用。
 scripts/client-build-environment.client.spec.ts # workflow 列表改为遍历现存 .github/workflows 文件
 scripts/cua-helper/payload.spec.ts # 删除断言已裁剪 cua-helper-package-macos / release-publish / release workflow 的用例
+
+# ── 0.4.0-alpha.2 合并：裁剪 mac/win 专属 CUA helper 构建后的 fork 侧脚本 ──
+# 上游 0.4.0-alpha.2 把 Computer Use helper 的构建从插件激活移到 build:artifacts，只在
+# darwin/win32 上执行（scripts/build.ts 的 cua-helper gate），并通过 DSH_SKIP_CUA_HELPER_BUILD
+# 让 Python 单文件构建、dev-bundle-registry 和 CI 聚合跳过它。fork 不携带 build-native-cua.ts，
+# 因此这些文件保留上游去除 CUA 接线后的形态：build.ts / build.spec.ts 取该改动之前
+# 已含 TypeScript 7.1 默认编译器的版本；run-gates.ts 取上游版本但 CI_ARTIFACT_ENVIRONMENT
+# 只设置 official profile；其余文件恢复为 base 形态（与上游的差异只是上游新增的 CUA 覆盖）。
+# 上游若再次改动这些文件，需要保留“不注入 DSH_SKIP_CUA_HELPER_BUILD、不添加 cua-helper gate”。
+scripts/build.ts # 无 cua-helper gate 与 platform 参数（含 0.4.0-alpha.2 的 TypeScript 7.1 legacy 开关）
+scripts/build.spec.ts # 同上，无 cua-helper 用例
+scripts/run-gates.ts # CI_ARTIFACT_ENVIRONMENT 只设置 DSH_BUILD_CLIENT_PROFILE=official
+scripts/run-gates.spec.ts # 删除断言 DSH_SKIP_CUA_HELPER_BUILD 覆盖的用例
+scripts/build-exe-for-python-sdk.ts # 不向 build 步骤注入 DSH_SKIP_CUA_HELPER_BUILD
+scripts/build-exe-for-python-sdk.spec.ts # 删除验证 DSH_SKIP_CUA_HELPER_BUILD 注入的用例
+scripts/dev-bundle-registry.ts # 不向 build:official 注入 DSH_SKIP_CUA_HELPER_BUILD

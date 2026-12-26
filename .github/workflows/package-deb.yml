@@ -58,6 +58,9 @@ env:
   # pnpm 只读 pnpm_config_* / PNPM_CONFIG_* 前缀，PNPM_NODE_LINKER 会被静默忽略。
   # 打包必需的反向 DNS 应用 ID。可在仓库 Secret 覆盖（DSH_DESKTOP_APP_ID）。
   DSH_DESKTOP_APP_ID: ${{ secrets.DSH_DESKTOP_APP_ID || 'com.deepseek.harness.desktop' }}
+  # Legacy TypeScript 6 compiler switch (scripts/typescript-compiler.ts), set from the repository
+  # variable. Every workflow carries this line so all workflows change compilers together.
+  DSH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.DSH_LEGACY_TYPESCRIPT_COMPILER }}
 
 jobs:
   package:

@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-26-merge-0.4.0-alpha.2-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-26-merge-0.4.0-alpha.2-linux-desktop.md
+/agent-note-0-4-0-alpha-2-upstream-sync-typescript-7-1-default-compiler-session-search-cua-helper-build-trim:
+  en: 19ee79f977852d23
+  zh: 41e467fe9c425f4b
+/agent-note-0-4-0-alpha-2-upstream-sync-typescript-7-1-default-compiler-session-search-cua-helper-build-trim/problem:
+  en: 296e5e309f8a2ea4
+  zh: f2a9ded40f3b57fb
+/agent-note-0-4-0-alpha-2-upstream-sync-typescript-7-1-default-compiler-session-search-cua-helper-build-trim/decision:
+  en: 20319685cccb4b2e
+  zh: fbc03654387e90d3
+/agent-note-0-4-0-alpha-2-upstream-sync-typescript-7-1-default-compiler-session-search-cua-helper-build-trim/alternatives-considered:
+  en: 84a00524c5b5d06a
+  zh: 2e642cf692605bc4
+/agent-note-0-4-0-alpha-2-upstream-sync-typescript-7-1-default-compiler-session-search-cua-helper-build-trim/consequences:
+  en: 7ac4ed766f8c7400
+  zh: 484436d74ec8a7cb
+/agent-note-0-4-0-alpha-2-upstream-sync-typescript-7-1-default-compiler-session-search-cua-helper-build-trim/testing:
+  en: f94bd42ba4ad1514
+  zh: fb79d0ddff5c2c48
