@@ -49,6 +49,9 @@ env:
   DSH_DESKTOP_APP_ID: ${{ secrets.DSH_DESKTOP_APP_ID || 'com.deepseek.harness.desktop' }}
   # 只构建 .deb。AppImage 是发版用的 electron-updater 负载，冒烟不需要。
   DSH_DESKTOP_LINUX_FORMATS: deb
+  # Legacy TypeScript 6 compiler switch (scripts/typescript-compiler.ts), set from the repository
+  # variable. Every workflow carries this line so all workflows change compilers together.
+  DSH_LEGACY_TYPESCRIPT_COMPILER: ${{ vars.DSH_LEGACY_TYPESCRIPT_COMPILER }}
 
 jobs:
   deb:

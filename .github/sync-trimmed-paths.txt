@@ -699,3 +699,28 @@ scripts/tests/ci-master-platforms.spec.ts
 scripts/tests/ci-release-selfhosted.spec.ts
 scripts/ci-compatible-selfhosted.spec.ts
 scripts/preview-workflow.spec.ts
+
+# ── 0.4.0-alpha.2 合并新增裁剪：上游 CI/发布 workflow 与只读取它们的 spec ──
+# api-map-master.yml 仅在 github.repository == 'deepseek-harness/deepseek-harness' 时调用
+# deepseek-harness/dsh-api-map-pages 的复用 workflow 并读取该私仓的 Pages App secrets；
+# ci-master-retry.yml 由已裁剪的 CI master workflow_run 触发，在 fork 上永远不会运行；
+# desktop-package-smoke.yml 是手动触发的打包产物冒烟，从 deepseek-harness 仓库下载已裁剪的
+# linux/windows/macos-package workflow 的产物。fork 的 CI 只有 package-deb*.yml 与
+# fork-sync-check.yml，这三条 workflow 及只读取它们的 spec 一并裁剪。
+.github/workflows/api-map-master.yml
+.github/workflows/ci-master-retry.yml
+.github/workflows/desktop-package-smoke.yml
+scripts/api-map-master.spec.ts
+# apps/desktop/tests/packaged-chat 只被 desktop-package-smoke.yml 调用：smoke.mjs 依赖
+# playwright 与 @deepseek-ai/dsh-llm-mock-server，artifact.mjs 指向 deepseek-harness 仓库
+# 和已裁剪的 linux/windows/macos-package workflow。
+apps/desktop/tests/packaged-chat/
+
+# ── 0.4.0-alpha.2 合并新增裁剪：mac/win 专属的 CUA helper 构建入口 ──
+# build-native-cua.ts 只在 darwin/win32 上构建本地 Computer Use helper，静态导入 fork 已裁剪的
+# apps/desktop/scripts/verify-macos-signature.mjs；scripts/build.ts 的 cua-helper gate 也只对
+# darwin/win32 添加。Linux 没有 helper 目标，fork 不携带该构建入口、其 spec，以及只验证
+# DSH_SKIP_CUA_HELPER_BUILD 覆盖的 dev-bundle-registry.spec.ts。
+scripts/build-native-cua.ts
+scripts/build-native-cua.spec.ts
+scripts/dev-bundle-registry.spec.ts

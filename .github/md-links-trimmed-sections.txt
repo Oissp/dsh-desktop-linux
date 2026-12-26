@@ -4,3 +4,7 @@
 apps/desktop/README.md#windows-ev-signing
 apps/desktop/README.md#release-versions
 apps/desktop/README.zh.md#release-versions
+# 0.4.0-alpha.2 合并：fork 裁剪了 mac/win 专属的 CUA helper 构建入口（scripts/build-native-cua.ts），
+# docs/development 中对应的 #cua-helper-build 章节随之删除；保留的 cua 包 README 仍指向该章节。
+docs/development.md#cua-helper-build
+docs/development.zh.md#cua-helper-build
