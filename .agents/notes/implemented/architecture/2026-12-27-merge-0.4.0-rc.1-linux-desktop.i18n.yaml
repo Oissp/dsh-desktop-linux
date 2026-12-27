@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-27-merge-0.4.0-rc.1-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-27-merge-0.4.0-rc.1-linux-desktop.md
+/agent-note-0-4-0-rc-1-upstream-sync-transcript-restyle-scoping-cordis-context-isolation-gate-client-host-test-faces:
+  en: dcfee095d33a196f
+  zh: 0c02b14284b3e15e
+/agent-note-0-4-0-rc-1-upstream-sync-transcript-restyle-scoping-cordis-context-isolation-gate-client-host-test-faces/problem:
+  en: f6f021fea1fac16e
+  zh: 5b98f8872e9b5cca
+/agent-note-0-4-0-rc-1-upstream-sync-transcript-restyle-scoping-cordis-context-isolation-gate-client-host-test-faces/decision:
+  en: 3865f9a130cbdcd8
+  zh: d0fd1b5a3bad0490
+/agent-note-0-4-0-rc-1-upstream-sync-transcript-restyle-scoping-cordis-context-isolation-gate-client-host-test-faces/alternatives-considered:
+  en: d8cb3cdab06aa8ac
+  zh: 0d54f84638de204d
+/agent-note-0-4-0-rc-1-upstream-sync-transcript-restyle-scoping-cordis-context-isolation-gate-client-host-test-faces/consequences:
+  en: 348de2252316723e
+  zh: 378140d466ef7567
+/agent-note-0-4-0-rc-1-upstream-sync-transcript-restyle-scoping-cordis-context-isolation-gate-client-host-test-faces/testing:
+  en: 4e65b1e1991e63db
+  zh: c9e2455ec75a035d
