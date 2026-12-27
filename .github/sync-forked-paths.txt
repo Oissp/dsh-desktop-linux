@@ -222,7 +222,7 @@ scripts/typed-errors.baseline.json # 移除被裁剪路径的 typed-error 基线
 # ── 0.4.0-alpha.1 后补：混入 workflow 断言的 spec 去掉已裁剪引用 ──
 # 这两个 spec 各有一处用例读取已裁剪的上游 workflow，collect 时因 ENOENT 失败；其余用例
 # 检查 fork 保留的代码，故保留文件并只调整那一处断言，登记在此以便下次同步重新应用。
-scripts/client-build-environment.client.spec.ts # workflow 列表改为遍历现存 .github/workflows 文件
+scripts/client-build-environment.host.spec.ts # workflow 列表改为遍历现存 .github/workflows 文件（上游把该 spec 改名为 .host.spec.ts）
 scripts/cua-helper/payload.spec.ts # 删除断言已裁剪 cua-helper-package-macos / release-publish / release workflow 的用例
 
 # ── 0.4.0-alpha.2 合并：裁剪 mac/win 专属 CUA helper 构建后的 fork 侧脚本 ──
