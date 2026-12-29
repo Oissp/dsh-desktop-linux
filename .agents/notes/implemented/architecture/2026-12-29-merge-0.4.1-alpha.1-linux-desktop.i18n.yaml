@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-29-merge-0.4.1-alpha.1-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-29-merge-0.4.1-alpha.1-linux-desktop.md
+/agent-note-0-4-1-alpha-1-upstream-sync-auto-review-and-permission-modes-explicit-file-creation-modes-local-shell-executor-electron-focus-patch:
+  en: 1686b699b21cc76c
+  zh: 19782b7096bd3e38
+/agent-note-0-4-1-alpha-1-upstream-sync-auto-review-and-permission-modes-explicit-file-creation-modes-local-shell-executor-electron-focus-patch/problem:
+  en: 40dcb0e4b5cf7464
+  zh: a3f9579cb2149291
+/agent-note-0-4-1-alpha-1-upstream-sync-auto-review-and-permission-modes-explicit-file-creation-modes-local-shell-executor-electron-focus-patch/decision:
+  en: 86c7f41d75f54743
+  zh: ac8243e2565f0d6f
+/agent-note-0-4-1-alpha-1-upstream-sync-auto-review-and-permission-modes-explicit-file-creation-modes-local-shell-executor-electron-focus-patch/alternatives-considered:
+  en: 413426acc3d6352b
+  zh: b54aa0175da0b671
+/agent-note-0-4-1-alpha-1-upstream-sync-auto-review-and-permission-modes-explicit-file-creation-modes-local-shell-executor-electron-focus-patch/consequences:
+  en: 2a6aa5c5c34e6d51
+  zh: 066fd55e56b2eaad
+/agent-note-0-4-1-alpha-1-upstream-sync-auto-review-and-permission-modes-explicit-file-creation-modes-local-shell-executor-electron-focus-patch/testing:
+  en: 6367ad565311aa2f
+  zh: 508cd12914b97d7e
