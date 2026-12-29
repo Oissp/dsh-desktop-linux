@@ -715,6 +715,7 @@ scripts/api-map-master.spec.ts
 # playwright 与 @deepseek-ai/dsh-llm-mock-server，artifact.mjs 指向 deepseek-harness 仓库
 # 和已裁剪的 linux/windows/macos-package workflow。
 apps/desktop/tests/packaged-chat/
+apps/desktop/tests/packaged-chat.spec.ts
 
 # ── 0.4.0-alpha.2 合并新增裁剪：mac/win 专属的 CUA helper 构建入口 ──
 # build-native-cua.ts 只在 darwin/win32 上构建本地 Computer Use helper，静态导入 fork 已裁剪的
