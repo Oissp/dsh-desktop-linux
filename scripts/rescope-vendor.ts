@@ -203,6 +203,14 @@ const GENERIC_SKIPS: readonly GenericSkip[] = [
   { file: 'snapshots/session/cordis-inspect-timeout/client-fixture.mjs', upstream: ['cordis'] },
   // `cordis/tree` is an Inspector observation topic, not a package subpath.
   { file: 'packages/experimental/inspector/src/shared/bridge/messages/cordis.ts', upstream: ['cordis'] },
+  // Plugins name vendored Cordis packages by their upstream names through the alias table; these files hold both names on purpose.
+  { file: 'packages/util/official-bundles/src/cordis-aliases.ts', upstream: RENAMES.map(rename => rename.upstream), fixture: true },
+  { file: 'packages/util/official-bundles/tests/cordis-aliases.spec.ts', upstream: RENAMES.map(rename => rename.upstream), fixture: true },
+  { file: 'packages/client/web/tests/seed.client.spec.ts', upstream: RENAMES.map(rename => rename.upstream), fixture: true },
+  { file: 'packages/boot/app-boot/tests/cordis-alias-resolution.spec.ts', upstream: ['cordis'] },
+  { file: 'packages/client/web/src/platform.ts', upstream: ['cordis'] },
+  { file: 'packages/client/web/src/seed.ts', upstream: ['cordis'] },
+  { file: 'packages/typert/generator/src/compiler/analyzer.ts', upstream: ['cordis'] },
   { file: 'packages/experimental/inspector/tests/cordis-query.host.spec.ts', upstream: ['cordis'] },
   { file: 'packages/experimental/inspector/tests/cordis-tree.host.spec.ts', upstream: ['cordis'] },
   { file: 'packages/experimental/inspector/tests/plugin.client.spec.ts', upstream: ['cordis'] },
@@ -228,7 +236,7 @@ const POSTCONDITIONS: readonly PostCondition[] = [
   { file: 'vendor/hmr/package.json', text: '"name": "@deepseek-ai/cordis-plugin-hmr"', count: 1 },
   { file: 'scripts/cordis-walk.ts', text: '@deepseek-ai\\/cordis', count: 1 },
   { file: 'scripts/cordis-walk.ts', text: '!== \'@deepseek-ai/cordis\'', count: 1 },
-  { file: 'packages/typert/generator/src/compiler/analyzer.ts', text: '!== \'@deepseek-ai/cordis\'', count: 2 },
+  { file: 'packages/typert/generator/src/compiler/analyzer.ts', text: "new Set(['cordis', '@deepseek-ai/cordis'])", count: 1 },
   { file: 'scripts/check-workspace-constraints.ts', text: '?.[\'@deepseek-ai/cordis\']', count: 2 },
   { file: 'packages/boot/app-boot/tsdown.config.ts', text: '[\'@deepseek-ai/cordis-plugin-include\']', count: 1 },
   { file: 'tsconfig.base.json', text: '"@deepseek-ai/cordis-plugin-loader": ["./vendor/loader/src"]', count: 1 },
