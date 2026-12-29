@@ -724,3 +724,15 @@ apps/desktop/tests/packaged-chat/
 scripts/build-native-cua.ts
 scripts/build-native-cua.spec.ts
 scripts/dev-bundle-registry.spec.ts
+
+# ── 0.4.1-alpha.1 合并新增裁剪：上游 CI 专用 workflow 与 action ──
+# npm-dist-tag.yml 只在 release tag 上手动触发，用发布 token 改 npm dist-tag；
+# session-upgrades.yml 是上游拉取请求的会话升级报告，调用 .github/actions/ci-results
+# 汇总结果。两者都依赖 fork 不携带的上游 runner 与 action，且 fork 的 PR 由
+# package-deb-test.yml 与 fork-sync-check.yml 覆盖。scripts/ci-results/ 本身不裁剪：
+# vitest.config.ts、pytest.ini、scripts/run-gates.ts、scripts/coverage-partitions.ts 与
+# native/system/package.json 都通过它运行测试，只有 .github 下的 action 与 workflow 是上游 CI 专用。
+.github/actions/ci-results/README.md
+.github/actions/ci-results/action.yml
+.github/workflows/npm-dist-tag.yml
+.github/workflows/session-upgrades.yml

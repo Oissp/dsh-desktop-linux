@@ -2448,35 +2448,8 @@
     "df315c9e08fa0ee580abb8011c2b99e0ed636aae4500107c836bdc26b0939daf": 1
   },
   "packages/experimental/auto-review/src/index.ts": {
-    "0f2a1d1d44de7303622017a248a139b9319d9aa3a275e207d65608e6a9e12668": 1,
-    "103d66584edc4a7efad782d3c7318b3e5681a003ce0214fd166ace83e20c19bc": 1,
-    "11e4642e31ee86ed2b471d42f1637f0ba2f3d87c77369077d74eb609e4d0b313": 1,
     "26a01c09931559f5d07e5acee6812d1194fee0185342ca7748e50c7877c721d8": 1,
-    "3379e1d34a8c8da7b3148025f992d67cdbc818109a44865de9d81f0cc8450de9": 1,
-    "36abcd5465eb47924ed0ff8470e3d298fe88cc5bbb65601f68c7792d3cea52cc": 1,
-    "371d89143b5dce6f2bab49a5b2f07f7b9ab1a31daa29788c1d7b07c32838349a": 1,
-    "3abdd92cc177eac58400cb491f3ac6d88b205654b9b5a86c4ba69b7580564e4d": 1,
-    "4710eb32cd0d1b725125d172d9aa7afad9dd271ea90bf9cbc087b9e24f6cc224": 1,
-    "505a010b0d8ad7ff6a27134e846b8e9b6074cc786b21157da8ea00c1823f8ad7": 1,
-    "519d07917ed2db7be763fdf881632bf29e431e1e4acd248c79c560f92c6bfd1e": 1,
-    "631a959ceafcf9360f9c15719f8ede7d19c508fcb99a7d8b589186b466ca3bc9": 1,
-    "6f92c6efb4d650db9cad11ccbf56d664dadb36a9044727e91895886d174b937c": 1,
-    "7090cb75f336c4ef6a0f09d71de3b789daa47cc4e17c7abda1db05510fddf273": 1,
-    "79d02102d58d0903e00df0c70249bc2a855907041a7f1ae5f7d583cc7acbb171": 1,
-    "90bad6bfee2ce3a4ecf49ffc4beece12376e219d4589a935ea749d8b1c7aaaf0": 1,
-    "a371377b6bc70cfc297de9d376ac93866b6e4f2016012829c7ea04758fdef2e6": 1,
-    "a5d25c673e685152b8055bb3cb0ac9c16bdb804336a4887e4110032e0f700368": 1,
-    "ab0347afc782c46ca74fbe64fadad214c6c773fcf616b031f593272f089a8b28": 1,
-    "c0d07af6aa888332f17ec6e70a7bae3036a1ea9f5711b869907e177c879046e0": 1,
-    "c12003916c41f0692551a8c8761e87b582ba9aacea091833a1cf97e539c844c1": 1,
-    "c27cdbdaca947df2406a1faeee1beb4f15e6ec94200d93544bbfbc1ae9cd2c3d": 1,
-    "cde0ac0c224785e1e0dba2c2147d1d3ca62eb01a914b77565a6c29f79afd3b54": 1,
-    "d7d46abd93f462647f88a2b07663af57b9ddfa215cb55e95ec7a7717090bb02e": 1,
-    "d8c4c88ae0b9f9abbf3eb8be440dd9ba138b54d64e62990a8a4051725f8b5da8": 1,
-    "dc34e26b13d76f40537fa74aa8001e3a2872f9076769a92132f4755633513d5e": 1,
-    "dc8940e25939b633cfcaf1c3eec4365d47f3fb9b484b7523b8e34bb48b2092a7": 1,
-    "f74761b7646864bf82dc63bbd749803db764a262b406a6211005761d944559d9": 1,
-    "fe475343ed0451f4c49cf0d180a2f36cfd964bc458df4d1b8a9a176c1d84601b": 1
+    "ab0347afc782c46ca74fbe64fadad214c6c773fcf616b031f593272f089a8b28": 1
   },
   "packages/experimental/browser-use-runtime/src/index.ts": {
     "4f8d93df0b273d9b7fcd351688f098c8ef08f805dceabdd47201fb858dab6b92": 1,
@@ -2686,7 +2659,6 @@
     "eb4a07b7a0f491f09caedff9e7d2713b7bcb02cf6a69e78bbb4ebe45f2a57003": 1
   },
   "packages/experimental/client-ui-office-frame-forwarding/src/client/DocumentSurface.tsx": {
-    "6a4368d2e08a5efacba76f0e20bbf64d8a7f2a282906fad500f80755f3bddda8": 1,
     "b8b3315dc710c121f8a812e9b86e50524144e5483bba59519e6d93d2e74a798a": 4
   },
   "packages/experimental/client-ui-office-frame-forwarding/src/client/frame-forwarding.ts": {
@@ -2711,7 +2683,6 @@
     "45dbb03bc827777580774f2d3ddf230df47d561e89183db219e905ed920de82e": 1
   },
   "packages/experimental/client-ui-office-frame-forwarding/src/client/progressive.ts": {
-    "6a4368d2e08a5efacba76f0e20bbf64d8a7f2a282906fad500f80755f3bddda8": 1,
     "c3e022ce47c46b14e2f6369696809dd73bc413ff77d33243c23fe65b294c3f25": 1,
     "d95a43eba8161cee5472dce890fcd05dbf5a31fda9cef4d52693b0184c4cb519": 1
   },
@@ -3547,9 +3518,6 @@
   },
   "packages/experimental/liveshare/src/owner-gateway/pending-rpc.ts": {
     "382550d35e1c40e85e8f67684b1ade3db2eabef55b0e543074a38f8cc6096b01": 1
-  },
-  "packages/experimental/sandbox-policy-git/src/index.ts": {
-    "927e1cf0fd3ab92ebafa47ceb83fe85345bea9765caa77cb8f7b2490699be40d": 1
   },
   "packages/experimental/session-auto-resume/src/client/mount.ts": {
     "68fa495483b93bef856bbfb0bb016d1ff4e6d9e5e624883516743c76fcf73905": 1
@@ -4432,7 +4400,6 @@
     "524bd55e4136141f96fc12838f6b8769eb57561825eb4488da28b1278ef6ea10": 1
   },
   "packages/llm/llm-retry/src/index.ts": {
-    "cb205ee7d8fb5e5a29facd436aef1dab6dafd3d37fd1d31b539f02782f8f115e": 1,
     "e26b8ddc1cafa26df79ec43bcc6e572c241e8643001c489365899701decb0373": 1,
     "eaa27129c3357ea8ac0bec4ca2cd1f1a8f236f892e99a36b8cfe78e531f277b1": 1
   },
@@ -4746,9 +4713,6 @@
     "52629c699b661f474455c5567a63937d6f5106ade711cbe8d4fe6480fe77fdc3": 1,
     "cd044d30691020123660f0657c37719b387005bba716e8caa913ffc60b03f1db": 1,
     "fda239e5aca687f39530a5f8efd485b79e1580bc1efbaedc3a2f301323075719": 1
-  },
-  "packages/schedule/schedule/src/cleanup-failure.ts": {
-    "f5f2d0dd198bb2981e0a272155719cf2c1a2d85e65d8810b13976a93c14907a8": 1
   },
   "packages/schedule/schedule/src/domain.ts": {
     "26f68f9c1e11f226fd1db85b2be184a5213d22d690906a25ad581e7a3de3379b": 1,
@@ -5226,16 +5190,6 @@
   "packages/shared-texture/frame-forwarding/src/index.ts": {
     "a0db03a863e545a89a17cb484cc98c521ea0c535c6a7d2a7c4a923d6d5f83536": 1,
     "e278f91e47705fcd4b049c3acaad3644af81736de1fb7eed0ded93e579688539": 1
-  },
-  "packages/shell/bash-local/src/index.ts": {
-    "5589f210c42bfeec3fb9488da2cdba02fa4c40f40836931c8ac507f936388686": 1,
-    "c2e33975fbbd504a9d4a26154c3794dc397a4f8d2df4fe94e014314c6c39e757": 1,
-    "cdb1a0d5c6452ec429507025c1c1245cacfab23295ae112f4f0a19a3cd943fb9": 1
-  },
-  "packages/shell/pwsh-local/src/index.ts": {
-    "b1e268c14c9b90865a9377f546ffdde7cf93e64d602aba75c6b79111db1cab34": 1,
-    "e3f47ef329a05ac190a7028b5107ccd2f34e29bd0d5529a54e84f7054c6805db": 1,
-    "ed12305de3b5ce55a2737635a1ebbd595cca323e07a9b41fb17ece8b9605da01": 1
   },
   "packages/shell/shell-env/src/index.ts": {
     "01dedbbef1bb5e8a0e33d20d6ed903681aab349d89fa72e10c58e72f1b098b7b": 1,
