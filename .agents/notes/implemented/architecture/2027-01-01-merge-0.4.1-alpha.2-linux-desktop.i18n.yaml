@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2027-01-01-merge-0.4.1-alpha.2-linux-desktop.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2027-01-01-merge-0.4.1-alpha.2-linux-desktop.md
+/agent-note-0-4-1-alpha-2-upstream-sync-cordis-fiber-settlement-and-component-rename-file-lock-util-web-code-editing-composer-expansion:
+  en: d105847be2e6226e
+  zh: 7d1dbca70aa9e839
+/agent-note-0-4-1-alpha-2-upstream-sync-cordis-fiber-settlement-and-component-rename-file-lock-util-web-code-editing-composer-expansion/problem:
+  en: b4d5170fde7e9852
+  zh: 367b5a4c002e4432
+/agent-note-0-4-1-alpha-2-upstream-sync-cordis-fiber-settlement-and-component-rename-file-lock-util-web-code-editing-composer-expansion/decision:
+  en: a4fdc4c9dd56936b
+  zh: 382124797e30a39b
+/agent-note-0-4-1-alpha-2-upstream-sync-cordis-fiber-settlement-and-component-rename-file-lock-util-web-code-editing-composer-expansion/alternatives-considered:
+  en: a77a74071fa52f0f
+  zh: 5f5ab444baf29d4a
+/agent-note-0-4-1-alpha-2-upstream-sync-cordis-fiber-settlement-and-component-rename-file-lock-util-web-code-editing-composer-expansion/consequences:
+  en: 8d5c35666c6631b3
+  zh: be9ff03db63fac42
+/agent-note-0-4-1-alpha-2-upstream-sync-cordis-fiber-settlement-and-component-rename-file-lock-util-web-code-editing-composer-expansion/testing:
+  en: 955bc5610766717a
+  zh: f7dfad71c935b6bd
