@@ -301,7 +301,6 @@
   },
   "packages/boot/app-boot/src/index.ts": {
     "62c410896265c6f0313d269e29012308f05e16cdb20bccabd79588797e1329ea": 1,
-    "6b84e05917ca568ebf7c11e4dbd72e4fc3a400384d043bb60d873243ad88b900": 1,
     "8c4ee5994afe46efbfe01d4c6c7784e9b17c896bbb3f378facf4ddccfff0c18b": 1,
     "ecd0d0db28a8fc3025d243fd114c4c470e3ebf66aa9f1f6ad70433006825733a": 1,
     "f76c2e55d53901547554a48f1117e838d96b24ca064213ec40a2aa7f51fa2247": 1
@@ -1525,8 +1524,7 @@
     "2c888f043a52fa3a05a0d89be90ea6585daa31140057d067dc629fc5f54e5dbe": 1
   },
   "packages/core/tool-registry-ptc/src/ts-types.ts": {
-    "c4971aa10b6e46198b07a78e8bf30418a12361173f3ceca1722dc2028cd10816": 1,
-    "e0894bb7f0513c45f4e75e40ed90a341581710958fce7ef766c70aeaa194f374": 1
+    "c4971aa10b6e46198b07a78e8bf30418a12361173f3ceca1722dc2028cd10816": 1
   },
   "packages/core/tool-registry-ptc/tests/ptc.spec.ts": {
     "31c3227bdfe77c930a8a6e92b621e829eaa985cdeb5f8bd8dffdc8699ed2ed07": 1
@@ -2547,9 +2545,6 @@
   "packages/session/session-persistence-sqlite/src/row.ts": {
     "10db1f566bd6c4e74a625100a90480c00c80fef1c56cc0bf7aa292a92265283b": 1,
     "c0e10b63c6eb5fcbbb02d817983f90e77f936dd29dd0f1e43c3841589e6331a6": 1
-  },
-  "packages/session/session-persistence-sqlite/tests/fixtures/persistence.ts": {
-    "ae155ccedced5630b79b9b7fb5439f76dc0f304cb9d34de6317faa7dcde02fb8": 1
   },
   "packages/session/session-persistence-sqlite/tests/schema.spec.ts": {
     "2d5d8be06eb66b8e5ccde3b8821e23ff2e4400eb78e0cf224832084e104ce455": 1
