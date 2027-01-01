@@ -737,3 +737,9 @@ scripts/dev-bundle-registry.spec.ts
 .github/actions/ci-results/action.yml
 .github/workflows/npm-dist-tag.yml
 .github/workflows/session-upgrades.yml
+
+# ── 0.4.1-alpha.2 合并新增裁剪：上游内部容器 CI canary ──
+# ci-internal-canary.yml 是上游在内部容器 runner 上对 ci.yml 各 Linux lane 的影子运行，
+# 不列出分支保护要求检查；它的 runner 标签与内部网络在 fork 中不存在，fork 的 PR 由
+# package-deb-test.yml 与 fork-sync-check.yml 覆盖。
+.github/workflows/ci-internal-canary.yml
